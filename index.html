@@ -52,7 +52,7 @@
   .sub b{color:#fff;}
   .verse{font-family:var(--script);color:rgba(255,255,255,.96);font-size:clamp(24px,7vw,32px);
     margin:10px 0 0;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.32);}
-  @media (max-width:560px){ .sky-in{padding-right:0} .sky-melon{width:88px;opacity:.85;right:-8px} }
+  @media (max-width:640px){ .sky-in{padding-right:0} .sky-melon{width:84px;opacity:.85;right:-6px;bottom:-10px} }
 
   /* ── 합계 (금빛 카드) ── */
   .duty{max-width:620px;margin:-22px auto 12px;position:relative;z-index:4;border-radius:22px;padding:14px;
@@ -107,8 +107,8 @@
   .card h3{display:flex;align-items:baseline;gap:8px;margin-bottom:9px;font-family:var(--serif);font-size:16px;font-weight:700;}
   .card h3 .cnt{margin-left:auto;font-family:var(--body);font-size:11px;color:var(--soft);font-weight:400;}
   .card h3 .cnt b{font-family:var(--serif);font-size:14px;color:var(--clay);}
+  /* ★ 좁은 화면에서도 세 구간은 나란히 둔다 — 세로로 쌓으면 반 하나가 화면을 다 먹는다 */
   .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-  @media (max-width:520px){.cols{grid-template-columns:1fr}}
 
   .col .hd{display:flex;align-items:center;gap:5px;margin-bottom:5px;font-size:11px;font-weight:700;}
   .col .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;}
@@ -138,7 +138,8 @@
   .card.hasdup{border-color:rgba(168,84,58,.45);}
 
   /* ── 집계표 ── */
-  table.sum{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table.sum{min-width:318px;width:100%;border-collapse:separate;border-spacing:0;background:var(--card);
     border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13px;
     box-shadow:0 3px 12px rgba(120,90,30,.06);}
   table.sum th,table.sum td{padding:9px 10px;text-align:center;border-bottom:1px solid #ece0c6;}
@@ -176,6 +177,67 @@
   .bar-in .all{color:#fff;border-left:1px solid rgba(216,184,120,.3);padding-left:14px;}
   .bar-in .all b{color:#f7d99b;font-size:17px;}
   @media (max-width:520px){.bar-in{gap:9px;padding:7px 14px;font-size:11px}}
+
+  /* ══ 휴대폰 ══ 칸은 그대로 두고 치수만 줄인다 (전역 규칙 7: 갈라도 되는 것은 치수뿐) */
+  @media (max-width:640px){
+    body{padding:0 10px 92px;}   /* 아래 합계 띠에 가리지 않게 */
+    .sky{margin:0 -10px;padding:32px 16px 28px;border-radius:0 0 22px 22px;}
+    .sub{font-size:12.5px;margin-top:9px;}
+    .verse{margin-top:8px;}
+
+    /* 합계 카드 — 셋을 나란히, 「전체」는 아래 한 줄로 내린다 */
+    .duty{max-width:none;margin:-16px 0 10px;padding:10px;border-radius:18px;}
+    .duty-cap{font-size:12.5px;margin:2px 4px 9px;}
+    .duty-pill{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px;padding:13px 14px 12px;border-radius:14px;}
+    .tot{min-width:0;}
+    .tot .lab{font-size:10px;}
+    .tot .num{font-size:21px;}
+    .tot .num small{font-size:11px;}
+    .tot.all{grid-column:1 / -1;min-width:0;text-align:left;padding:9px 0 0;margin-top:1px;
+      border-left:none;border-top:1px solid rgba(216,184,120,.28);
+      display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+    .tot.all .lab{margin:0;}
+    .tot.all .num{font-size:25px;}
+
+    .duty-next{max-width:none;margin:0 0 16px;padding:10px 14px 11px;text-align:left;border-radius:14px;}
+    .duty-next-names{font-size:14px;}
+    .rules{max-width:none;margin:0 0 20px;padding:11px 14px;}
+    .rule{font-size:11px;}
+
+    /* 반 카드 — 세 구간은 나란히 두고 높이만 낮춘다 */
+    .week{margin-bottom:20px;}
+    .wtitle{gap:9px;margin-bottom:9px;}
+    .wtitle h2{font-size:17px;}
+    .grid{gap:9px;}
+    .card{padding:11px 11px 10px;border-radius:14px;}
+    .card h3{font-size:15px;margin-bottom:7px;}
+    .card h3 .cnt{font-size:10.5px;}
+    .cols{gap:6px;}
+    .col .hd{gap:3px;margin-bottom:4px;font-size:10px;letter-spacing:-.02em;}
+    .col .dot{width:6px;height:6px;}
+    .col .hd .n{font-size:12px;}
+    textarea{height:76px;padding:7px 8px;font-size:13px;line-height:1.55;border-radius:9px;}
+    .dup{font-size:11px;padding:6px 9px;margin-top:7px;}
+
+    table.sum th,table.sum td{padding:7px 4px;}
+    table.sum th{font-size:11px;}
+    table.sum td{font-size:12.5px;}
+    table.sum td.name{font-size:11.5px;}
+
+    .footer{margin-top:20px;gap:9px;}
+    .sync{padding:8px 14px;font-size:12px;}
+
+    /* ★ 떠 있는 합계 띠는 아래로 — 위에 두면 지금 보는 반 이름을 가린다 */
+    .bar{top:auto;bottom:0;padding:0 10px 10px;transform:translateY(140%);}
+    .bar.on{transform:translateY(0);}
+    .bar-in{box-shadow:0 -6px 20px rgba(60,45,20,.28);}
+  }
+  /* 아주 좁은 화면(360px 이하)에서도 세 칸이 살아 있게 */
+  @media (max-width:380px){
+    .cols{gap:5px;}
+    .col .hd{font-size:9.5px;}
+    textarea{font-size:12.5px;padding:6px 7px;}
+  }
 
   @keyframes drift{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-6px) rotate(-9deg)}}
   @keyframes twinkle{0%,100%{opacity:.9}50%{opacity:.25}}
@@ -258,7 +320,7 @@
 
   <div class="week" style="margin-top:34px">
     <div class="wtitle"><h2>반별 집계표</h2><span class="ln"></span></div>
-    <table class="sum" id="sumtable"></table>
+    <div class="tablewrap"><table class="sum" id="sumtable"></table></div>
   </div>
 
   <div class="footer">
@@ -405,13 +467,24 @@
   // ── 다시 계산 ──
   var lastData = null;
 
+  /* 칸을 내용에 맞춰 늘린다 — 안 그러면 이름이 많은 반에 '칸 속 스크롤바'가 생겨
+     휴대폰에서 자기 반 명단을 한눈에 못 본다. 줄어들 때도 따라 줄어야 하므로
+     매번 auto 로 되돌린 뒤 다시 잰다. */
+  function minH(){ return window.matchMedia("(max-width:640px)").matches ? 76 : 100; }
+  function autosize(ta, m){
+    ta.style.height = "auto";
+    ta.style.height = Math.max(m, ta.scrollHeight + 2) + "px";
+  }
+
   function recalc(){
     var byCell = {}, groupTot = {}, clsTot = {};
     GROUPS.forEach(function(g){ groupTot[g.key] = 0; });
+    var mh = minH();
 
     cells.forEach(function(c){
       var list = names(c.ta.value);
       byCell[c.id] = list;
+      autosize(c.ta, mh);
       c.nEl.textContent = list.length;
       c.nEl.classList.toggle("has", list.length > 0);
       c.col.classList.toggle("filled", list.length > 0);
@@ -730,8 +803,17 @@
   // ── 스크롤하면 뜨는 합계 띠 ──
   var bar = document.getElementById("bar");
   window.addEventListener("scroll", function(){
-    bar.classList.toggle("on", window.scrollY > 360);
+    // 맨 아래(집계표·단추)에 닿으면 띠를 치운다 — 거기선 표가 이미 보이고, 단추를 가린다
+    var atEnd = window.scrollY + window.innerHeight > document.body.scrollHeight - 240;
+    bar.classList.toggle("on", window.scrollY > 360 && !atEnd);
   }, {passive:true});
+
+  // 화면 폭이 바뀌면(가로↔세로 돌리기 포함) 칸 높이를 다시 잡는다
+  var rzTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(recalc, 150);
+  });
 
   // ── 시작 ──
   loadLocal();          // 마지막으로 이 기기에 남은 내용을 먼저 보여 주고
