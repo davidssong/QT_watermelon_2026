@@ -39,7 +39,9 @@
   .sky-star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite;}
   .sky-disc{position:absolute;right:12%;top:22%;width:52px;height:52px;border-radius:50%;z-index:1;
     background:#fff3c4;box-shadow:0 0 46px 18px rgba(255,240,180,.6);animation:drift 7s ease-in-out infinite;}
-  .sky-melon{position:absolute;right:5%;bottom:-14px;width:118px;z-index:1;opacity:.95;
+  /* ★ 아래 금빛 합계 카드가 하늘 바닥을 덮는다(데스크톱 22px·휴대폰 16px) + 기울임 때문에
+     제 상자보다 아래로 더 나온다 → bottom 은 그만큼 띄워야 수박이 온전히 보인다 */
+  .sky-melon{position:absolute;right:5%;bottom:14px;width:118px;z-index:1;opacity:.95;
     transform:rotate(-12deg);animation:drift 9s ease-in-out infinite;}
   .sky-scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 72%);}
   .sky-in{position:relative;z-index:3;max-width:1040px;margin:0 auto;padding-right:120px;}
@@ -52,7 +54,7 @@
   .sub b{color:#fff;}
   .verse{font-family:var(--script);color:rgba(255,255,255,.96);font-size:clamp(24px,7vw,32px);
     margin:10px 0 0;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.32);}
-  @media (max-width:640px){ .sky-in{padding-right:0} .sky-melon{width:84px;opacity:.85;right:-6px;bottom:-10px} }
+  @media (max-width:640px){ .sky-in{padding-right:0} .sky-melon{width:84px;opacity:.85;right:-6px;bottom:30px} }
 
   /* ── 합계 (금빛 카드) ── */
   .duty{max-width:620px;margin:-22px auto 12px;position:relative;z-index:4;border-radius:22px;padding:14px;
@@ -311,8 +313,9 @@
   </div>
 
   <div class="rules">
-    <div class="rule"><span class="n">1</span><span class="t">참여일수 칸에 이름을 <b>한 줄에 한 명</b>씩 적어 주세요. (쉼표로 나눠 써도 됩니다)</span></div>
-    <div class="rule"><span class="n">2</span><span class="t">적는 즉시 <b>칸마다 · 반마다 · 전체</b> 인원이 자동으로 세어집니다.</span></div>
+    <!-- ★ 1번은 휴대폰(360px)에서도 한 줄에 들어가야 한다 — 쉼표 안내는 2번으로 옮겼다 -->
+    <div class="rule"><span class="n">1</span><span class="t">참여일수 칸에 이름을 <b>한 줄에 한 명</b>씩 적어 주세요.</span></div>
+    <div class="rule"><span class="n">2</span><span class="t">쉼표로 나눠 써도 됩니다. 적는 즉시 <b>칸 · 반 · 전체</b> 인원이 세어집니다.</span></div>
     <div class="rule"><span class="n">3</span><span class="t">한 사람이 두 구간에 겹쳐 있으면 <b>붉은 글씨로 알려</b> 드립니다.</span></div>
   </div>
 
@@ -354,10 +357,10 @@
      ─────────────────────────────────────────────── */
   var CONFIG = {
     API_URL: "https://script.google.com/macros/s/AKfycbxL5Bsz_PMplfohn4yE2W9hGyA7PYGKJn0UMf05i928gB4p5_n1i05ay02gmwqisy4X/exec",
-    eyebrow: "2026 여름 · 참여 인원 취합",
+    eyebrow: "2026 말씀으로 여는 여름",
     title:   "큐티하고 수박먹자",
-    sub:     "각 반의 참여일수 칸에 이름을 적으면 <b>인원수가 저절로</b> 세어집니다",
-    verse:   "말씀으로 여는 여름",
+    sub:     "각 반의 참여일수 칸에 이름을 적으면 <b>인원수가 자동 계산</b> 됩니다.",
+    verse:   "인천 온누리 교회 영아1부",
     groups: [
       { key:"g1", label:"1~12일"  },
       { key:"g2", label:"13~23일" },
