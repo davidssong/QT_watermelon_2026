@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light only" />
+<title>큐티하고 수박먹자 · 참여 인원 취합</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍉</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    color-scheme: light;
+    --paper:#f4ecdb; --card:#fbf6ec; --ink:#322b21; --soft:#7c6e58;
+    --line:#ddcdac; --clay:#a8543a; --gold:#b8893f;
+    --g1:#6f8f5a;  /* 1~12일  */
+    --g2:#c98a2e;  /* 13~23일 */
+    --g3:#a8543a;  /* 24일    */
+    --serif:'Gowun Batang','맑은 고딕','Malgun Gothic',serif;
+    --body:'Gowun Dodum','맑은 고딕','Malgun Gothic',sans-serif;
+    --script:'Nanum Pen Script','맑은 고딕','Malgun Gothic',cursive;
+  }
+  body{
+    font-family:var(--body); color:var(--ink); word-break:keep-all;
+    min-height:100vh; padding:0 14px 70px;
+    background:
+      radial-gradient(circle at 18% 0%, #faf3e3 0%, transparent 55%),
+      radial-gradient(circle at 92% 8%, #f6ecd6 0%, transparent 50%),
+      linear-gradient(180deg,#f4ecdb,#ece0c6);
+  }
+  .wrap{max-width:1040px;margin:0 auto;}
+
+  /* ── 상단 여름 하늘 헤더 ── */
+  .sky{position:relative;overflow:hidden;margin:0 -14px 0;padding:44px 22px 40px;border-radius:0 0 30px 30px;
+    background:linear-gradient(168deg,#3f92c4 0%,#7dbcdd 38%,#e9c98d 82%,#f3dcae 100%);}
+  .sky-stars{position:absolute;inset:0;z-index:0;}
+  .sky-star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite;}
+  .sky-disc{position:absolute;right:12%;top:22%;width:52px;height:52px;border-radius:50%;z-index:1;
+    background:#fff3c4;box-shadow:0 0 46px 18px rgba(255,240,180,.6);animation:drift 7s ease-in-out infinite;}
+  .sky-melon{position:absolute;right:5%;bottom:-14px;width:118px;z-index:1;opacity:.95;
+    transform:rotate(-12deg);animation:drift 9s ease-in-out infinite;}
+  .sky-scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 72%);}
+  .sky-in{position:relative;z-index:3;max-width:1040px;margin:0 auto;padding-right:120px;}
+  .eyebrow{letter-spacing:.18em;font-size:10.5px;color:rgba(255,255,255,.85);text-transform:uppercase;
+    font-weight:700;margin-bottom:8px;text-shadow:0 1px 6px rgba(0,0,0,.3);}
+  .title{font-family:var(--serif);font-weight:700;font-size:clamp(28px,8vw,42px);line-height:1.14;color:#fff;
+    text-shadow:0 1px 12px rgba(0,0,0,.35);}
+  .sub{color:rgba(255,255,255,.94);margin:11px 0 0;font-size:13.5px;line-height:1.65;max-width:440px;
+    text-shadow:0 1px 6px rgba(0,0,0,.3);}
+  .sub b{color:#fff;}
+  .verse{font-family:var(--script);color:rgba(255,255,255,.96);font-size:clamp(24px,7vw,32px);
+    margin:10px 0 0;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.32);}
+  @media (max-width:560px){ .sky-in{padding-right:0} .sky-melon{width:88px;opacity:.85;right:-8px} }
+
+  /* ── 합계 (금빛 카드) ── */
+  .duty{max-width:620px;margin:-22px auto 12px;position:relative;z-index:4;border-radius:22px;padding:14px;
+    background:linear-gradient(165deg,#fffdf7,#fbf2df);
+    border:1px solid #eee0c2;box-shadow:0 12px 30px rgba(120,90,30,.18);}
+  .duty-cap{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:13.5px;font-weight:700;
+    color:var(--clay);letter-spacing:.06em;margin:3px 5px 11px;}
+  .duty-cap::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(184,137,63,.35),transparent);}
+  .duty-live{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:0 0 auto;animation:pulse 1.8s infinite;}
+  .duty-pill{position:relative;overflow:hidden;border-radius:16px;padding:16px 18px 17px;color:#f4ecd9;
+    background:linear-gradient(160deg,#564833 0%,#3a3020 100%);box-shadow:0 8px 22px rgba(60,45,20,.24);
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .duty-spark{position:absolute;border-radius:50%;background:#f2d9a4;pointer-events:none;z-index:1;animation:sparkTw 3.2s ease-in-out infinite;}
+  .tot{flex:1 1 96px;min-width:88px;position:relative;z-index:2;}
+  .tot .lab{font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.72;margin-bottom:2px;}
+  .tot .num{font-family:var(--serif);font-size:27px;font-weight:700;line-height:1.1;}
+  .tot .num small{font-size:12.5px;font-weight:400;opacity:.72;margin-left:2px;}
+  .tot.g1 .lab{color:#bcd6a6} .tot.g2 .lab{color:#e8c184} .tot.g3 .lab{color:#e5a894}
+  .tot.all{flex:0 0 auto;min-width:118px;text-align:right;padding-left:14px;border-left:1px solid rgba(216,184,120,.28);}
+  .tot.all .lab{color:#d8b878}
+  .tot.all .num{font-size:34px;color:#fff;}
+
+  /* 아직 비어 있는 반 */
+  .duty-next{max-width:620px;margin:0 auto 26px;text-align:right;
+    background:linear-gradient(160deg,rgba(255,253,248,.85),rgba(249,241,227,.85));
+    border:1px solid rgba(184,137,63,.14);border-radius:16px;padding:12px 18px 13px;
+    box-shadow:0 4px 14px rgba(120,90,30,.07);}
+  .duty-next-label{font-size:11px;font-weight:700;letter-spacing:.05em;color:#bf924f;margin-bottom:5px;}
+  .duty-next-names{font-family:var(--serif);font-size:15px;font-weight:700;color:#6f6047;line-height:1.5;word-break:keep-all;}
+
+  /* ── 안내 ── */
+  .rules{max-width:620px;margin:0 auto 30px;background:rgba(255,255,255,.30);border:1px solid #ece0c6;
+    border-radius:14px;padding:13px 18px;}
+  .rule{display:flex;gap:7px;margin:0 0 7px;font-size:11.5px;line-height:1.65;color:#9a8c72;}
+  .rule:last-child{margin-bottom:0;}
+  .rules b{color:#b68f55;font-weight:700;}
+  .rules .n{color:#d2c19c;font-weight:700;font-family:var(--serif);flex:0 0 auto;}
+  .rules .t{flex:1;}
+
+  /* ── 반 묶음 ── */
+  .week{margin-bottom:30px;}
+  .wtitle{display:flex;align-items:center;gap:11px;margin:0 2px 12px;}
+  .wtitle h2{font-family:var(--serif);font-size:19px;font-weight:700;}
+  .wtitle .cnt{font-size:11.5px;color:var(--soft);font-weight:700;}
+  .wtitle .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px 12px;
+    box-shadow:0 3px 12px rgba(120,90,30,.06);transition:box-shadow .2s ease,border-color .2s ease;}
+  .card:focus-within{box-shadow:0 8px 20px rgba(120,90,30,.13);border-color:var(--gold);}
+  .card h3{display:flex;align-items:baseline;gap:8px;margin-bottom:9px;font-family:var(--serif);font-size:16px;font-weight:700;}
+  .card h3 .cnt{margin-left:auto;font-family:var(--body);font-size:11px;color:var(--soft);font-weight:400;}
+  .card h3 .cnt b{font-family:var(--serif);font-size:14px;color:var(--clay);}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  @media (max-width:520px){.cols{grid-template-columns:1fr}}
+
+  .col .hd{display:flex;align-items:center;gap:5px;margin-bottom:5px;font-size:11px;font-weight:700;}
+  .col .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;}
+  .col.g1 .hd{color:var(--g1)} .col.g2 .hd{color:var(--g2)} .col.g3 .hd{color:var(--g3)}
+  .col.g1 .dot{background:var(--g1)} .col.g2 .dot{background:var(--g2)} .col.g3 .dot{background:var(--g3)}
+  .col .hd .n{margin-left:auto;font-family:var(--serif);font-size:13px;color:var(--soft);}
+  .col .hd .n.has{color:var(--ink);}
+  textarea{width:100%;height:100px;resize:vertical;border:1.5px solid var(--line);border-radius:11px;
+    padding:9px 11px;font-family:var(--body);font-size:13.5px;line-height:1.7;color:var(--ink);
+    background:#fffdf8;outline:none;transition:border-color .15s;}
+  textarea::placeholder{color:#c9bb9c;}
+  .col.g1 textarea:focus{border-color:var(--g1)}
+  .col.g2 textarea:focus{border-color:var(--g2)}
+  .col.g3 textarea:focus{border-color:var(--g3)}
+  .col.filled textarea{background:linear-gradient(160deg,#fffbf0,#f9f1de);}
+  /* 저장 상태 */
+  .col.saving textarea{border-color:#c9a45e;}
+  .col.saved textarea{animation:savedGlow 1.9s ease-out;}
+  .col.failed textarea{border-color:var(--clay);background:rgba(168,84,58,.05);}
+  @keyframes savedGlow{
+    0%{box-shadow:0 0 0 2px rgba(150,195,125,0)}
+    18%{box-shadow:0 0 14px 4px rgba(150,195,125,.5),0 0 0 1.5px rgba(120,170,95,.7)}
+    100%{box-shadow:0 0 0 0 rgba(150,195,125,0)}}
+
+  .dup{display:none;margin-top:9px;font-size:11.5px;line-height:1.6;color:var(--clay);
+    background:rgba(168,84,58,.07);border:1px solid rgba(168,84,58,.2);border-radius:10px;padding:7px 11px;}
+  .card.hasdup{border-color:rgba(168,84,58,.45);}
+
+  /* ── 집계표 ── */
+  table.sum{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13px;
+    box-shadow:0 3px 12px rgba(120,90,30,.06);}
+  table.sum th,table.sum td{padding:9px 10px;text-align:center;border-bottom:1px solid #ece0c6;}
+  table.sum th{background:linear-gradient(160deg,#f6ecd6,#f0e3c6);font-family:var(--serif);font-weight:700;
+    font-size:12.5px;color:#6a5b42;}
+  table.sum td{font-family:var(--serif);font-size:14px;}
+  table.sum td.name{text-align:left;font-family:var(--body);font-size:12.5px;color:#6a5b42;}
+  table.sum td.z{color:#d5c9ae;}
+  table.sum tr.subtot td{background:rgba(184,137,63,.07);font-weight:700;}
+  table.sum tr.grand td{background:linear-gradient(160deg,#564833,#3a3020);color:#f4ecd9;font-weight:700;border-bottom:none;}
+  table.sum tr.grand td.name{color:#d8b878;font-weight:700;}
+  table.sum tr:last-child td{border-bottom:none;}
+
+  /* ── 아래 단추 ── */
+  .footer{display:flex;flex-direction:column;align-items:center;gap:11px;margin-top:26px;}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+  .sync{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.6);border:1px solid var(--line);
+    border-radius:999px;padding:8px 17px;font-family:var(--body);font-size:12.5px;color:#5a4f3d;cursor:pointer;
+    transition:background .15s,border-color .15s;}
+  .sync:hover{background:#fffdf8;border-color:var(--gold);}
+  .sync:active{transform:scale(.97);}
+  .sync.danger{color:var(--clay);border-color:rgba(168,84,58,.3);}
+  .status{font-size:11px;color:var(--soft);}
+  .tip{text-align:center;color:var(--soft);font-size:11.5px;line-height:1.6;}
+
+  /* ── 스크롤하면 뜨는 얇은 합계 띠 ── */
+  .bar{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;justify-content:center;
+    padding:8px 14px;pointer-events:none;opacity:0;transform:translateY(-100%);transition:opacity .25s,transform .25s;}
+  .bar.on{opacity:1;transform:translateY(0);}
+  .bar-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;
+    background:linear-gradient(160deg,#564833,#3a3020);color:#f4ecd9;border-radius:999px;
+    padding:8px 20px;box-shadow:0 8px 22px rgba(60,45,20,.3);font-size:12px;}
+  .bar-in i{font-style:normal;opacity:.62;margin-right:4px;}
+  .bar-in b{font-family:var(--serif);font-size:15px;}
+  .bar-in .all{color:#fff;border-left:1px solid rgba(216,184,120,.3);padding-left:14px;}
+  .bar-in .all b{color:#f7d99b;font-size:17px;}
+  @media (max-width:520px){.bar-in{gap:9px;padding:7px 14px;font-size:11px}}
+
+  @keyframes drift{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-6px) rotate(-9deg)}}
+  @keyframes twinkle{0%,100%{opacity:.9}50%{opacity:.25}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,130,31,.45)}70%{box-shadow:0 0 0 7px rgba(201,130,31,0)}100%{box-shadow:0 0 0 0 rgba(201,130,31,0)}}
+  @keyframes sparkTw{0%,100%{opacity:.04;transform:scale(.7)}50%{opacity:.5;transform:scale(1)}}
+
+  @media print{
+    body{background:#fff;padding:0;}
+    .sky{border-radius:0;background:#fff !important;padding:0 0 12px;}
+    .sky-stars,.sky-disc,.sky-melon,.sky-scrim{display:none;}
+    .sky-in{padding-right:0;}
+    .eyebrow{color:#8a7a5c;text-shadow:none;}
+    .title{color:#322b21;text-shadow:none;}
+    .sub,.verse{color:#7c6e58;text-shadow:none;}
+    .duty,.duty-next{box-shadow:none;margin-top:8px;}
+    .duty-pill{box-shadow:none;}
+    .bar,.btns,.tip,.status,.rules{display:none;}
+    .card{break-inside:avoid;box-shadow:none;}
+    textarea{height:auto;min-height:88px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <span><i>1~12일</i><b id="b1">0</b></span>
+    <span><i>13~23일</i><b id="b2">0</b></span>
+    <span><i>24일</i><b id="b3">0</b></span>
+    <span class="all"><i>전체</i><b id="ball">0</b>명</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sky">
+    <div class="sky-stars" id="skyStars"></div>
+    <div class="sky-disc"></div>
+    <svg class="sky-melon" viewBox="0 0 120 66" aria-hidden="true">
+      <path d="M2 62 A58 58 0 0 1 118 62 Z" fill="#4e8b46"/>
+      <path d="M9 62 A51 51 0 0 1 111 62 Z" fill="#f2f4e4"/>
+      <path d="M15 62 A45 45 0 0 1 105 62 Z" fill="#e0574f"/>
+      <ellipse cx="45" cy="44" rx="3" ry="4.4" fill="#3a2c22" transform="rotate(-14 45 44)"/>
+      <ellipse cx="75" cy="44" rx="3" ry="4.4" fill="#3a2c22" transform="rotate(14 75 44)"/>
+      <ellipse cx="60" cy="33" rx="3" ry="4.4" fill="#3a2c22"/>
+      <ellipse cx="31" cy="55" rx="3" ry="4.4" fill="#3a2c22" transform="rotate(-24 31 55)"/>
+      <ellipse cx="89" cy="55" rx="3" ry="4.4" fill="#3a2c22" transform="rotate(24 89 55)"/>
+    </svg>
+    <div class="sky-scrim"></div>
+    <div class="sky-in">
+      <div class="eyebrow" id="hEyebrow"></div>
+      <h1 class="title" id="hTitle"></h1>
+      <p class="sub" id="hSub"></p>
+      <p class="verse" id="hVerse"></p>
+    </div>
+  </div>
+
+  <div class="duty">
+    <div class="duty-cap"><span class="duty-live"></span> 참여 인원</div>
+    <div class="duty-pill" id="dutyPill">
+      <span class="duty-spark" style="left:31%;top:11%;width:2px;height:2px;animation-delay:0s;animation-duration:3.4s"></span><span class="duty-spark" style="left:52%;top:86%;width:2px;height:2px;animation-delay:1.1s;animation-duration:2.8s"></span><span class="duty-spark" style="left:16%;top:88%;width:1.5px;height:1.5px;animation-delay:.5s;animation-duration:3.8s"></span><span class="duty-spark" style="left:88%;top:9%;width:2px;height:2px;animation-delay:1.8s;animation-duration:3.1s"></span><span class="duty-spark" style="left:70%;top:90%;width:1.5px;height:1.5px;animation-delay:2.4s;animation-duration:3.6s"></span><span class="duty-spark" style="left:6%;top:13%;width:1.5px;height:1.5px;animation-delay:.9s;animation-duration:2.9s"></span>
+      <div class="tot g1"><div class="lab">1~12일</div><div class="num"><span id="t1">0</span><small>명</small></div></div>
+      <div class="tot g2"><div class="lab">13~23일</div><div class="num"><span id="t2">0</span><small>명</small></div></div>
+      <div class="tot g3"><div class="lab">24일</div><div class="num"><span id="t3">0</span><small>명</small></div></div>
+      <div class="tot all"><div class="lab">전체</div><div class="num"><span id="tall">0</span><small>명</small></div></div>
+    </div>
+  </div>
+
+  <div class="duty-next" id="emptyWrap">
+    <div class="duty-next-label">아직 이름이 없는 반</div>
+    <div class="duty-next-names" id="emptyList"></div>
+  </div>
+
+  <div class="rules">
+    <div class="rule"><span class="n">1</span><span class="t">참여일수 칸에 이름을 <b>한 줄에 한 명</b>씩 적어 주세요. (쉼표로 나눠 써도 됩니다)</span></div>
+    <div class="rule"><span class="n">2</span><span class="t">적는 즉시 <b>칸마다 · 반마다 · 전체</b> 인원이 자동으로 세어집니다.</span></div>
+    <div class="rule"><span class="n">3</span><span class="t">한 사람이 두 구간에 겹쳐 있으면 <b>붉은 글씨로 알려</b> 드립니다.</span></div>
+  </div>
+
+  <div id="sections"></div>
+
+  <div class="week" style="margin-top:34px">
+    <div class="wtitle"><h2>반별 집계표</h2><span class="ln"></span></div>
+    <table class="sum" id="sumtable"></table>
+  </div>
+
+  <div class="footer">
+    <div class="btns">
+      <button type="button" class="sync" id="btnSync">최신 내용 불러오기</button>
+      <button type="button" class="sync" id="btnCopy">요약 복사</button>
+      <button type="button" class="sync" id="btnCsv">CSV 내려받기</button>
+      <button type="button" class="sync" id="btnPrint">인쇄</button>
+      <button type="button" class="sync danger" id="btnClear">전체 지우기</button>
+    </div>
+    <div class="status" id="savedAt"></div>
+    <p class="tip" id="tipText"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ───────────────────────────────────────────────
+     ▣ 설정 — 머리말 문구·구간·반 목록은 여기만 고칩니다.
+       (화면·집계표·CSV·요약이 전부 이 값에서 만들어집니다)
+
+     ★ API_URL — 여럿이 함께 적으려면 구글 시트 주소를 넣습니다.
+       설치_안내.md 를 따라 만든 뒤 마지막에 나오는 웹 앱 주소
+       (https://script.google.com/macros/s/....../exec) 를 따옴표 안에
+       붙여 넣으세요. 비워 두면 '이 기기에만' 저장됩니다.
+
+       ⚠️ 반 목록·구간을 고치면 apps_script/Code.gs 의 GROUPS·SECTIONS 도
+          같이 고치고 시트 메뉴에서 「설치하기」를 다시 실행해야 합니다.
+     ─────────────────────────────────────────────── */
+  var CONFIG = {
+    API_URL: "https://script.google.com/macros/s/AKfycbxL5Bsz_PMplfohn4yE2W9hGyA7PYGKJn0UMf05i928gB4p5_n1i05ay02gmwqisy4X/exec",
+    eyebrow: "2026 여름 · 참여 인원 취합",
+    title:   "큐티하고 수박먹자",
+    sub:     "각 반의 참여일수 칸에 이름을 적으면 <b>인원수가 저절로</b> 세어집니다",
+    verse:   "말씀으로 여는 여름",
+    groups: [
+      { key:"g1", label:"1~12일"  },
+      { key:"g2", label:"13~23일" },
+      { key:"g3", label:"24일"    }
+    ],
+    sections: [
+      { name:"소망", classes:[1,2,3,4,5,6] },
+      { name:"믿음", classes:[1,2,3,4,5,6] }
+    ]
+  };
+  var STORE_KEY = "qt_watermelon_v1";
+
+  var GROUPS = CONFIG.groups, SECTIONS = CONFIG.sections;
+
+  document.getElementById("hEyebrow").textContent = CONFIG.eyebrow;
+  document.getElementById("hTitle").textContent   = CONFIG.title;
+  document.getElementById("hSub").innerHTML       = CONFIG.sub;
+  document.getElementById("hVerse").textContent   = CONFIG.verse;
+
+  // 하늘의 잔별
+  var STARS = [[8,14,1.6],[16,32,1.1],[24,10,1.4],[31,44,1],[38,22,1.8],[47,8,1.1],
+               [53,30,1.4],[61,16,1],[68,38,1.6],[12,52,1],[58,50,1.2],[44,58,1.3]];
+  document.getElementById("skyStars").innerHTML = STARS.map(function(s, i){
+    return '<div class="sky-star" style="left:' + s[0] + '%;top:' + s[1] + '%;width:' + (s[2]*2) +
+           'px;height:' + (s[2]*2) + 'px;opacity:.5;animation-duration:' + (2.6 + (i%5)*0.7).toFixed(1) +
+           's;animation-delay:' + (i*0.33).toFixed(2) + 's"></div>';
+  }).join("");
+
+  // ── 이름 세기: 줄바꿈·쉼표로 나누고 빈 칸은 버린다 (공백은 구분자가 아니다) ──
+  function names(text){
+    return String(text || "")
+      .split(/[\n,、]+/)
+      .map(function(s){ return s.replace(/\s+/g, " ").trim(); })
+      .filter(function(s){ return s.length > 0; });
+  }
+
+  // ── 화면 짓기 ──
+  var cells = [];
+  var host = document.getElementById("sections");
+
+  SECTIONS.forEach(function(sec){
+    var block = document.createElement("div");
+    block.className = "week";
+    block.innerHTML = '<div class="wtitle"><h2>' + sec.name + '반</h2>' +
+                      '<span class="cnt" data-seccnt="' + sec.name + '">0명</span>' +
+                      '<span class="ln"></span></div>';
+    var grid = document.createElement("div");
+    grid.className = "grid";
+    block.appendChild(grid);
+    host.appendChild(block);
+
+    sec.classes.forEach(function(no){
+      var clsName = sec.name + no + "반";
+      var card = document.createElement("div");
+      card.className = "card";
+      card.dataset.cls = clsName;
+      card.innerHTML = '<h3><span>' + clsName + '</span><span class="cnt">합계 <b>0</b>명</span></h3>';
+
+      var cols = document.createElement("div");
+      cols.className = "cols";
+      GROUPS.forEach(function(g){
+        var col = document.createElement("div");
+        col.className = "col " + g.key;
+        col.innerHTML =
+          '<div class="hd"><span class="dot"></span><span>' + g.label + '</span><span class="n">0</span></div>' +
+          '<textarea placeholder="이름"></textarea>';
+        cols.appendChild(col);
+        cells.push({
+          id: clsName + "|" + g.key, cls: clsName, group: g.key, sec: sec.name,
+          col: col, ta: col.querySelector("textarea"), nEl: col.querySelector(".hd .n")
+        });
+      });
+      card.appendChild(cols);
+
+      var dup = document.createElement("div");
+      dup.className = "dup";
+      card.appendChild(dup);
+
+      grid.appendChild(card);
+    });
+  });
+
+  // ── 집계표 뼈대 ──
+  var table = document.getElementById("sumtable");
+  (function(){
+    var html = "<thead><tr><th>반</th>";
+    GROUPS.forEach(function(g){ html += "<th>" + g.label + "</th>"; });
+    html += "<th>반 합계</th></tr></thead><tbody>";
+    SECTIONS.forEach(function(sec){
+      sec.classes.forEach(function(no){
+        var c = sec.name + no + "반";
+        html += '<tr data-row="' + c + '"><td class="name">' + c + "</td>";
+        GROUPS.forEach(function(){ html += "<td>0</td>"; });
+        html += "<td>0</td></tr>";
+      });
+      html += '<tr class="subtot" data-sub="' + sec.name + '"><td class="name">' + sec.name + " 소계</td>";
+      GROUPS.forEach(function(){ html += "<td>0</td>"; });
+      html += "<td>0</td></tr>";
+    });
+    html += '<tr class="grand"><td class="name">전체 합계</td>';
+    GROUPS.forEach(function(){ html += "<td>0</td>"; });
+    html += "<td>0</td></tr></tbody>";
+    table.innerHTML = html;
+  })();
+
+  // ── 다시 계산 ──
+  var lastData = null;
+
+  function recalc(){
+    var byCell = {}, groupTot = {}, clsTot = {};
+    GROUPS.forEach(function(g){ groupTot[g.key] = 0; });
+
+    cells.forEach(function(c){
+      var list = names(c.ta.value);
+      byCell[c.id] = list;
+      c.nEl.textContent = list.length;
+      c.nEl.classList.toggle("has", list.length > 0);
+      c.col.classList.toggle("filled", list.length > 0);
+      groupTot[c.group] += list.length;
+      if(!clsTot[c.cls]) clsTot[c.cls] = {sum:0};
+      clsTot[c.cls][c.group] = list.length;
+      clsTot[c.cls].sum += list.length;
+    });
+
+    // 카드 머리의 반 합계 + 같은 반 안 중복 이름 경고
+    var empties = [];
+    document.querySelectorAll(".card").forEach(function(card){
+      var cls = card.dataset.cls;
+      card.querySelector(".cnt b").textContent = clsTot[cls].sum;
+      if(clsTot[cls].sum === 0) empties.push(cls);
+
+      var seen = {}, dups = {};
+      GROUPS.forEach(function(g){
+        byCell[cls + "|" + g.key].forEach(function(n){
+          if(seen[n]) dups[n] = true;
+          seen[n] = true;
+        });
+      });
+      var dupList = Object.keys(dups);
+      var box = card.querySelector(".dup");
+      if(dupList.length){
+        box.textContent = "같은 반에 이름이 두 번 이상 있습니다 — " + dupList.join(", ");
+        box.style.display = "block";
+        card.classList.add("hasdup");
+      }else{
+        box.style.display = "none";
+        card.classList.remove("hasdup");
+      }
+    });
+
+    // 집계표
+    SECTIONS.forEach(function(sec){
+      var sub = {sum:0};
+      GROUPS.forEach(function(g){ sub[g.key] = 0; });
+      sec.classes.forEach(function(no){
+        var cls = sec.name + no + "반";
+        var tr = table.querySelector('tr[data-row="' + cls + '"]');
+        var t = clsTot[cls];
+        GROUPS.forEach(function(g, i){
+          tr.cells[i + 1].textContent = t[g.key];
+          tr.cells[i + 1].className = t[g.key] ? "" : "z";
+          sub[g.key] += t[g.key];
+        });
+        tr.cells[GROUPS.length + 1].textContent = t.sum;
+        tr.cells[GROUPS.length + 1].className = t.sum ? "" : "z";
+        sub.sum += t.sum;
+      });
+      var trs = table.querySelector('tr[data-sub="' + sec.name + '"]');
+      GROUPS.forEach(function(g, i){ trs.cells[i + 1].textContent = sub[g.key]; });
+      trs.cells[GROUPS.length + 1].textContent = sub.sum;
+      document.querySelector('[data-seccnt="' + sec.name + '"]').textContent = sub.sum + "명";
+    });
+
+    var grand = 0;
+    GROUPS.forEach(function(g){ grand += groupTot[g.key]; });
+    var trg = table.querySelector("tr.grand");
+    GROUPS.forEach(function(g, i){ trg.cells[i + 1].textContent = groupTot[g.key]; });
+    trg.cells[GROUPS.length + 1].textContent = grand;
+
+    document.getElementById("t1").textContent = groupTot.g1;
+    document.getElementById("t2").textContent = groupTot.g2;
+    document.getElementById("t3").textContent = groupTot.g3;
+    document.getElementById("tall").textContent = grand;
+    document.getElementById("b1").textContent = groupTot.g1;
+    document.getElementById("b2").textContent = groupTot.g2;
+    document.getElementById("b3").textContent = groupTot.g3;
+    document.getElementById("ball").textContent = grand;
+
+    document.getElementById("emptyList").textContent =
+      empties.length ? empties.join(" · ") : "12개 반 모두 이름이 들어왔습니다";
+    document.getElementById("emptyWrap").style.opacity = empties.length ? "1" : ".72";
+
+    lastData = {byCell:byCell, clsTot:clsTot, groupTot:groupTot, grand:grand};
+  }
+
+  /* ── 저장소 ────────────────────────────────────────────────
+     공유(구글 시트)가 켜져 있으면 칸을 고칠 때마다 그 칸 하나만 서버로 보냅니다.
+     서버는 줄 단위로 저장하므로 서로 다른 반을 동시에 적어도 지워지지 않습니다.
+     인터넷이 끊겨도 잃지 않도록 localStorage 에도 늘 함께 남깁니다.
+     ──────────────────────────────────────────────────────── */
+  function shared(){ return !!CONFIG.API_URL; }
+
+  var cellById = {};
+  cells.forEach(function(c){ cellById[c.id] = c; });
+  var dirty = {};        // 아직 서버로 못 보낸 칸
+  var pushTimers = {};
+  var statusEl = document.getElementById("savedAt");
+
+  function setStatus(t){ statusEl.textContent = t; }
+  function hhmm(){
+    var d = new Date();
+    return d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+
+  function saveLocal(){
+    var o = {};
+    cells.forEach(function(c){ if(c.ta.value.trim()) o[c.id] = c.ta.value; });
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify({t:new Date().toISOString(), d:o})); }catch(e){}
+  }
+  function loadLocal(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return;
+      var o = JSON.parse(raw).d || {};
+      cells.forEach(function(c){ if(o[c.id]) c.ta.value = o[c.id]; });
+    }catch(e){}
+  }
+
+  // 읽기는 JSONP — 구글 앱스 스크립트는 CORS 를 안 붙여 주므로 이 길로 받아야 한다
+  function jsonpGet(url){
+    return new Promise(function(resolve, reject){
+      var cb = "__qtcb_" + Math.random().toString(36).slice(2);
+      var sep = url.indexOf("?") >= 0 ? "&" : "?";
+      var s = document.createElement("script");
+      var timer = setTimeout(function(){ cleanup(); reject(new Error("timeout")); }, 15000);
+      function cleanup(){ try{ delete window[cb]; }catch(e){} s.remove(); clearTimeout(timer); }
+      window[cb] = function(data){ cleanup(); resolve(data || {}); };
+      s.onerror = function(){ cleanup(); reject(new Error("network")); };
+      s.src = url + sep + "callback=" + cb + "&t=" + Date.now();
+      document.body.appendChild(s);
+    });
+  }
+
+  // 쓰기는 no-cors POST — 답을 읽을 수는 없지만 서버에는 확실히 닿는다
+  function post(body){
+    return fetch(CONFIG.API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },   // preflight 를 부르지 않는 형식
+      body: JSON.stringify(body)
+    });
+  }
+
+  function pushCell(c){
+    var text = c.ta.value;
+    if(!shared()){ delete dirty[c.id]; saveLocal(); return Promise.resolve(); }
+    c.col.classList.remove("failed");
+    c.col.classList.add("saving");
+    return post({ patch: { id: c.id, text: text, at: Date.now() } }).then(function(){
+      if(c.ta.value === text) delete dirty[c.id];   // 보내는 사이 또 고쳤으면 그대로 둔다
+      c.col.classList.remove("saving");
+      c.col.classList.add("saved");
+      setTimeout(function(){ c.col.classList.remove("saved"); }, 1900);
+      saveLocal();
+      setStatus("저장했습니다 · " + hhmm());
+    }).catch(function(){
+      c.col.classList.remove("saving");
+      c.col.classList.add("failed");
+      setStatus("저장 실패 — 인터넷을 확인해 주세요. 잠시 뒤 다시 시도합니다");
+    });
+  }
+
+  function pushAll(){
+    var full = {};
+    cells.forEach(function(c){ full[c.id] = { text: c.ta.value, at: Date.now() }; });
+    return post({ full: full });
+  }
+
+  // 내가 지금 고치고 있는 칸은 서버 값으로 덮지 않는다
+  function applyRemote(remote){
+    Object.keys(cellById).forEach(function(id){
+      if(dirty[id]) return;
+      var c = cellById[id];
+      if(document.activeElement === c.ta) return;
+      var v = (remote && remote[id] && remote[id].text) ? String(remote[id].text) : "";
+      if(c.ta.value !== v) c.ta.value = v;
+    });
+  }
+
+  function sync(quiet){
+    if(!shared()){
+      setStatus("이 기기에만 저장됨 — 함께 쓰려면 공유 주소를 넣어 주세요");
+      return Promise.resolve();
+    }
+    if(!quiet) setStatus("불러오는 중…");
+    return jsonpGet(CONFIG.API_URL).then(function(remote){
+      applyRemote(remote);
+      recalc();
+      saveLocal();
+      setStatus("모두와 공유 중 · " + hhmm() + " 기준");
+    }).catch(function(){
+      setStatus("불러오기 실패 — 인터넷을 확인해 주세요");
+    });
+  }
+
+  cells.forEach(function(c){
+    c.ta.addEventListener("input", function(){
+      dirty[c.id] = true;
+      recalc();
+      saveLocal();
+      clearTimeout(pushTimers[c.id]);
+      pushTimers[c.id] = setTimeout(function(){ pushCell(c); }, 1200);
+    });
+    c.ta.addEventListener("blur", function(){
+      if(dirty[c.id]){ clearTimeout(pushTimers[c.id]); pushCell(c); }
+    });
+  });
+
+  // 못 보낸 칸 다시 보내기 + 조용한 새로고침
+  setInterval(function(){
+    if(!shared() || document.hidden) return;
+    var pending = Object.keys(dirty);
+    if(pending.length){ pending.forEach(function(id){ pushCell(cellById[id]); }); return; }
+    sync(true);
+  }, 30000);
+
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden && !Object.keys(dirty).length) sync(true);
+  });
+  window.addEventListener("beforeunload", function(e){
+    if(Object.keys(dirty).length){ e.preventDefault(); e.returnValue = ""; }
+  });
+
+  // ── 내보내기 ──
+  function csv(){
+    var rows = [["반", "구간", "인원", "이름"]];
+    SECTIONS.forEach(function(sec){
+      sec.classes.forEach(function(no){
+        var cls = sec.name + no + "반";
+        GROUPS.forEach(function(g){
+          var list = lastData.byCell[cls + "|" + g.key];
+          rows.push([cls, g.label, list.length, list.join(" ")]);
+        });
+      });
+    });
+    rows.push([]);
+    GROUPS.forEach(function(g){ rows.push(["합계", g.label, lastData.groupTot[g.key], ""]); });
+    rows.push(["합계", "전체", lastData.grand, ""]);
+    return rows.map(function(r){
+      return r.map(function(v){
+        v = String(v == null ? "" : v);
+        return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      }).join(",");
+    }).join("\r\n");
+  }
+
+  function summaryText(){
+    var L = [CONFIG.title + " — 참여 인원", ""];
+    SECTIONS.forEach(function(sec){
+      sec.classes.forEach(function(no){
+        var cls = sec.name + no + "반", t = lastData.clsTot[cls];
+        L.push(cls + " : " + GROUPS.map(function(g){ return g.label + " " + t[g.key] + "명"; }).join(" / ") +
+               " (합 " + t.sum + "명)");
+      });
+      L.push("");
+    });
+    L.push("── 전체 ──");
+    GROUPS.forEach(function(g){ L.push(g.label + " " + lastData.groupTot[g.key] + "명"); });
+    L.push("전체 " + lastData.grand + "명");
+    return L.join("\n");
+  }
+
+  document.getElementById("btnCsv").addEventListener("click", function(){
+    var blob = new Blob(["﻿" + csv()], {type:"text/csv;charset=utf-8"});
+    var d = new Date();
+    var stamp = String(d.getFullYear()).slice(2) +
+                String(d.getMonth() + 1).padStart(2, "0") +
+                String(d.getDate()).padStart(2, "0");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "큐티수박_참여인원_" + stamp + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+
+  document.getElementById("btnCopy").addEventListener("click", function(){
+    var text = summaryText(), btn = this, old = "요약 복사";
+    function done(ok){
+      btn.textContent = ok ? "복사되었어요" : "복사 실패";
+      setTimeout(function(){ btn.textContent = old; }, 1600);
+    }
+    // 클립보드 API가 막힌 환경(file:// 등)을 위한 대체 경로
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(e){}
+      ta.remove();
+      done(ok);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    }else{
+      fallback();
+    }
+  });
+
+  document.getElementById("btnPrint").addEventListener("click", function(){ window.print(); });
+
+  document.getElementById("btnSync").addEventListener("click", function(){ sync(false); });
+
+  document.getElementById("btnClear").addEventListener("click", function(){
+    var msg = shared()
+      ? "12개 반의 이름을 모두 지웁니다.\n\n※ 나 혼자가 아니라 함께 보는 표에서 지워집니다.\n되돌릴 수 없습니다. 계속할까요?"
+      : "입력한 이름을 모두 지웁니다. 되돌릴 수 없습니다. 계속할까요?";
+    if(!confirm(msg)) return;
+    cells.forEach(function(c){ c.ta.value = ""; delete dirty[c.id]; });
+    recalc();
+    saveLocal();
+    if(shared()){
+      pushAll().then(function(){ setStatus("모두 지웠습니다 · " + hhmm()); })
+               .catch(function(){ setStatus("지우기 실패 — 인터넷을 확인해 주세요"); });
+    }
+  });
+
+  // ── 스크롤하면 뜨는 합계 띠 ──
+  var bar = document.getElementById("bar");
+  window.addEventListener("scroll", function(){
+    bar.classList.toggle("on", window.scrollY > 360);
+  }, {passive:true});
+
+  // ── 시작 ──
+  loadLocal();          // 마지막으로 이 기기에 남은 내용을 먼저 보여 주고
+  recalc();
+  document.getElementById("tipText").innerHTML = shared()
+    ? "적는 즉시 <b>모두가 보는 표</b>에 저장됩니다. 다른 사람이 적은 내용은 저절로 따라옵니다.<br>표 전체가 필요하면 <b>CSV 내려받기</b>나 <b>요약 복사</b>를 쓰세요."
+    : "입력한 이름은 이 브라우저에만 저장됩니다.<br>여럿이 함께 적으려면 공유 주소(API_URL)를 넣어 주세요.";
+  sync(false);          // 서버 내용으로 맞춘다
+})();
+</script>
+</body>
+</html>
