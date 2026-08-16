@@ -1,10 +1,16 @@
 <!DOCTYPE html>
+<!-- ══════════════════════════════════════════════════════════════════
+     양식 정본 — 이 파일을 직접 배포하지 마세요.
+     make.py 가 events/<이름>/config.json 을 이 안에 심어 build/index.html 을 만듭니다.
+       python make.py qt_watermelon
+     ⚠️ 반 이름·구간·문구를 여기 손으로 적지 마세요. 그 순간 두 벌이 됩니다.
+     ══════════════════════════════════════════════════════════════════ -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light only" />
-<title>큐티하고 수박먹자 · 참여 인원 취합</title>
+<title>큐티하고 수박먹자 · 참여 인원</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍉</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,9 +21,6 @@
     color-scheme: light;
     --paper:#f4ecdb; --card:#fbf6ec; --ink:#322b21; --soft:#7c6e58;
     --line:#ddcdac; --clay:#a8543a; --gold:#b8893f;
-    --g1:#6f8f5a;  /* 1~12일  */
-    --g2:#c98a2e;  /* 13~23일 */
-    --g3:#a8543a;  /* 24일    */
     --serif:'Gowun Batang','맑은 고딕','Malgun Gothic',serif;
     --body:'Gowun Dodum','맑은 고딕','Malgun Gothic',sans-serif;
     --script:'Nanum Pen Script','맑은 고딕','Malgun Gothic',cursive;
@@ -40,7 +43,7 @@
   .sky-disc{position:absolute;right:12%;top:22%;width:52px;height:52px;border-radius:50%;z-index:1;
     background:#fff3c4;box-shadow:0 0 46px 18px rgba(255,240,180,.6);animation:drift 7s ease-in-out infinite;}
   /* ★ 아래 금빛 합계 카드가 하늘 바닥을 덮는다(데스크톱 22px·휴대폰 16px) + 기울임 때문에
-     제 상자보다 아래로 더 나온다 → bottom 은 그만큼 띄워야 수박이 온전히 보인다 */
+     제 상자보다 아래로 더 나온다 → bottom 은 그만큼 띄워야 그림이 온전히 보인다 */
   .sky-melon{position:absolute;right:5%;bottom:14px;width:118px;z-index:1;opacity:.95;
     transform:rotate(-12deg);animation:drift 9s ease-in-out infinite;}
   .sky-scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 72%);}
@@ -72,12 +75,11 @@
   .tot .lab{font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.72;margin-bottom:2px;}
   .tot .num{font-family:var(--serif);font-size:27px;font-weight:700;line-height:1.1;}
   .tot .num small{font-size:12.5px;font-weight:400;opacity:.72;margin-left:2px;}
-  .tot.g1 .lab{color:#bcd6a6} .tot.g2 .lab{color:#e8c184} .tot.g3 .lab{color:#e5a894}
   .tot.all{flex:0 0 auto;min-width:118px;text-align:right;padding-left:14px;border-left:1px solid rgba(216,184,120,.28);}
   .tot.all .lab{color:#d8b878}
   .tot.all .num{font-size:34px;color:#fff;}
 
-  /* 아직 비어 있는 반 */
+  /* 아직 비어 있는 칸 */
   .duty-next{max-width:620px;margin:0 auto 26px;text-align:right;
     background:linear-gradient(160deg,rgba(255,253,248,.85),rgba(249,241,227,.85));
     border:1px solid rgba(184,137,63,.14);border-radius:16px;padding:12px 18px 13px;
@@ -94,7 +96,7 @@
   .rules .n{color:#d2c19c;font-weight:700;font-family:var(--serif);flex:0 0 auto;}
   .rules .t{flex:1;}
 
-  /* ── 반 묶음 ── */
+  /* ── 묶음(반) ── */
   .week{margin-bottom:30px;}
   .wtitle{display:flex;align-items:center;gap:11px;margin:0 2px 12px;}
   .wtitle h2{font-family:var(--serif);font-size:19px;font-weight:700;}
@@ -109,22 +111,37 @@
   .card h3{display:flex;align-items:baseline;gap:8px;margin-bottom:9px;font-family:var(--serif);font-size:16px;font-weight:700;}
   .card h3 .cnt{margin-left:auto;font-family:var(--body);font-size:11px;color:var(--soft);font-weight:400;}
   .card h3 .cnt b{font-family:var(--serif);font-size:14px;color:var(--clay);}
-  /* ★ 좁은 화면에서도 세 구간은 나란히 둔다 — 세로로 쌓으면 반 하나가 화면을 다 먹는다 */
+  /* ★ 좁은 화면에서도 구간은 나란히 둔다 — 세로로 쌓으면 반 하나가 화면을 다 먹는다 */
   .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 
   .col .hd{display:flex;align-items:center;gap:5px;margin-bottom:5px;font-size:11px;font-weight:700;}
   .col .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;}
-  .col.g1 .hd{color:var(--g1)} .col.g2 .hd{color:var(--g2)} .col.g3 .hd{color:var(--g3)}
-  .col.g1 .dot{background:var(--g1)} .col.g2 .dot{background:var(--g2)} .col.g3 .dot{background:var(--g3)}
+
+  /* ── 구간별 색 (설정에서 옴) ──
+     ★ 자리가 중요하다: 아래 `.hd .n{color:var(--soft)}` 보다 **위**여야 한다.
+       특정도가 같아 차례로 갈리므로, 아래로 내리면 칸 머리의 인원 숫자까지 구간색으로 물든다. */
+  .col[data-g="g1"] .hd{color:#6f8f5a}
+  .col[data-g="g1"] .dot,.rcol[data-g="g1"] .dot{background:#6f8f5a}
+  .col[data-g="g1"] textarea:focus{border-color:#6f8f5a}
+  .rcol[data-g="g1"] .rhd{color:#6f8f5a}
+  .tot[data-g="g1"] .lab{color:#bcd6a6}
+  .col[data-g="g2"] .hd{color:#c98a2e}
+  .col[data-g="g2"] .dot,.rcol[data-g="g2"] .dot{background:#c98a2e}
+  .col[data-g="g2"] textarea:focus{border-color:#c98a2e}
+  .rcol[data-g="g2"] .rhd{color:#c98a2e}
+  .tot[data-g="g2"] .lab{color:#e8c184}
+  .col[data-g="g3"] .hd{color:#a8543a}
+  .col[data-g="g3"] .dot,.rcol[data-g="g3"] .dot{background:#a8543a}
+  .col[data-g="g3"] textarea:focus{border-color:#a8543a}
+  .rcol[data-g="g3"] .rhd{color:#a8543a}
+  .tot[data-g="g3"] .lab{color:#e5a894}
+
   .col .hd .n{margin-left:auto;font-family:var(--serif);font-size:13px;color:var(--soft);}
   .col .hd .n.has{color:var(--ink);}
   textarea{width:100%;height:100px;resize:vertical;border:1.5px solid var(--line);border-radius:11px;
     padding:9px 11px;font-family:var(--body);font-size:13.5px;line-height:1.7;color:var(--ink);
     background:#fffdf8;outline:none;transition:border-color .15s;}
   textarea::placeholder{color:#c9bb9c;}
-  .col.g1 textarea:focus{border-color:var(--g1)}
-  .col.g2 textarea:focus{border-color:var(--g2)}
-  .col.g3 textarea:focus{border-color:var(--g3)}
   .col.filled textarea{background:linear-gradient(160deg,#fffbf0,#f9f1de);}
   /* 저장 상태 */
   .col.saving textarea{border-color:#c9a45e;}
@@ -154,6 +171,28 @@
   table.sum tr.grand td{background:linear-gradient(160deg,#564833,#3a3020);color:#f4ecd9;font-weight:700;border-bottom:none;}
   table.sum tr.grand td.name{color:#d8b878;font-weight:700;}
   table.sum tr:last-child td{border-bottom:none;}
+
+  /* ── 구간별 명단 (집계표 아래) ──
+     ★ 숫자표가 답하지 못하는 것 하나 — 「그래서 누가 왔나」를 한눈에 보여 준다.
+       칸과 같은 차례(구간이 가로로 나란히)라 눈이 헤매지 않는다. */
+  .roster{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start;}
+  .rcol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px 10px;
+    box-shadow:0 3px 12px rgba(120,90,30,.06);}
+  .rhd{display:flex;align-items:center;gap:5px;padding-bottom:7px;margin-bottom:6px;
+    border-bottom:1px solid #ece0c6;font-size:11.5px;font-weight:700;}
+  .rhd .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;}
+  .rhd .n{margin-left:auto;font-family:var(--serif);font-size:13px;color:var(--soft);}
+  .rhd .n.has{color:var(--ink);}
+  .rlist{list-style:none;counter-reset:r;}
+  .rlist li{counter-increment:r;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 5px;
+    padding:3px 1px;border-bottom:1px dashed rgba(221,205,172,.55);font-size:13px;line-height:1.5;}
+  .rlist li:last-child{border-bottom:none;}
+  .rlist li::before{content:counter(r);flex:0 0 auto;min-width:13px;text-align:right;
+    font-family:var(--serif);font-size:10px;color:#cbbb9a;}
+  .rlist .nm{word-break:keep-all;}
+  .rlist .cl{margin-left:auto;font-size:10px;color:#b3a486;flex:0 0 auto;}
+  .rlist li.none{color:#c9bb9c;font-size:11.5px;border-bottom:none;justify-content:center;padding:8px 0;}
+  .rlist li.none::before{content:"";min-width:0;}
 
   /* ── 아래 단추 ── */
   .footer{display:flex;flex-direction:column;align-items:center;gap:11px;margin-top:26px;}
@@ -187,7 +226,7 @@
     .sub{font-size:12.5px;margin-top:9px;}
     .verse{margin-top:8px;}
 
-    /* 합계 카드 — 셋을 나란히, 「전체」는 아래 한 줄로 내린다 */
+    /* 합계 카드 — 구간을 나란히, 「전체」는 아래 한 줄로 내린다 */
     .duty{max-width:none;margin:-16px 0 10px;padding:10px;border-radius:18px;}
     .duty-cap{font-size:12.5px;margin:2px 4px 9px;}
     .duty-pill{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px;padding:13px 14px 12px;border-radius:14px;}
@@ -206,7 +245,7 @@
     .rules{max-width:none;margin:0 0 20px;padding:11px 14px;}
     .rule{font-size:11px;}
 
-    /* 반 카드 — 세 구간은 나란히 두고 높이만 낮춘다 */
+    /* 반 카드 — 구간은 나란히 두고 높이만 낮춘다 */
     .week{margin-bottom:20px;}
     .wtitle{gap:9px;margin-bottom:9px;}
     .wtitle h2{font-size:17px;}
@@ -226,6 +265,16 @@
     table.sum td{font-size:12.5px;}
     table.sum td.name{font-size:11.5px;}
 
+    /* 명단도 구간을 나란히 둔다 — 세로로 쌓으면 「한눈에」가 사라진다 */
+    .roster{gap:7px;}
+    .rcol{padding:9px 8px 8px;border-radius:12px;}
+    .rhd{font-size:10px;gap:3px;letter-spacing:-.02em;padding-bottom:5px;margin-bottom:4px;}
+    .rhd .dot{width:6px;height:6px;}
+    .rhd .n{font-size:12px;}
+    .rlist li{font-size:12px;gap:1px 3px;padding:2px 0;}
+    .rlist li::before{min-width:11px;font-size:9px;}
+    .rlist .cl{font-size:9.5px;}
+
     .footer{margin-top:20px;gap:9px;}
     .sync{padding:8px 14px;font-size:12px;}
 
@@ -234,11 +283,12 @@
     .bar.on{transform:translateY(0);}
     .bar-in{box-shadow:0 -6px 20px rgba(60,45,20,.28);}
   }
-  /* 아주 좁은 화면(360px 이하)에서도 세 칸이 살아 있게 */
+  /* 아주 좁은 화면(360px 이하)에서도 칸이 살아 있게 */
   @media (max-width:380px){
     .cols{gap:5px;}
     .col .hd{font-size:9.5px;}
     textarea{font-size:12.5px;padding:6px 7px;}
+    .rlist li{font-size:11.5px;}
   }
 
   @keyframes drift{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-6px) rotate(-9deg)}}
@@ -257,27 +307,20 @@
     .duty,.duty-next{box-shadow:none;margin-top:8px;}
     .duty-pill{box-shadow:none;}
     .bar,.btns,.tip,.status,.rules{display:none;}
-    .card{break-inside:avoid;box-shadow:none;}
+    .card,.rcol{break-inside:avoid;box-shadow:none;}
     textarea{height:auto;min-height:88px;}
   }
 </style>
 </head>
 <body>
 
-<div class="bar" id="bar">
-  <div class="bar-in">
-    <span><i>1~12일</i><b id="b1">0</b></span>
-    <span><i>13~23일</i><b id="b2">0</b></span>
-    <span><i>24일</i><b id="b3">0</b></span>
-    <span class="all"><i>전체</i><b id="ball">0</b>명</span>
-  </div>
-</div>
+<div class="bar" id="bar"><div class="bar-in" id="barIn"></div></div>
 
 <div class="wrap">
   <div class="sky">
     <div class="sky-stars" id="skyStars"></div>
     <div class="sky-disc"></div>
-    <svg class="sky-melon" viewBox="0 0 120 66" aria-hidden="true">
+    <svg class="sky-melon" id="skyEmblem" viewBox="0 0 120 66" aria-hidden="true">
       <path d="M2 62 A58 58 0 0 1 118 62 Z" fill="#4e8b46"/>
       <path d="M9 62 A51 51 0 0 1 111 62 Z" fill="#f2f4e4"/>
       <path d="M15 62 A45 45 0 0 1 105 62 Z" fill="#e0574f"/>
@@ -297,42 +340,37 @@
   </div>
 
   <div class="duty">
-    <div class="duty-cap"><span class="duty-live"></span> 참여 인원</div>
+    <div class="duty-cap"><span class="duty-live"></span> <span id="dutyCap"></span></div>
     <div class="duty-pill" id="dutyPill">
       <span class="duty-spark" style="left:31%;top:11%;width:2px;height:2px;animation-delay:0s;animation-duration:3.4s"></span><span class="duty-spark" style="left:52%;top:86%;width:2px;height:2px;animation-delay:1.1s;animation-duration:2.8s"></span><span class="duty-spark" style="left:16%;top:88%;width:1.5px;height:1.5px;animation-delay:.5s;animation-duration:3.8s"></span><span class="duty-spark" style="left:88%;top:9%;width:2px;height:2px;animation-delay:1.8s;animation-duration:3.1s"></span><span class="duty-spark" style="left:70%;top:90%;width:1.5px;height:1.5px;animation-delay:2.4s;animation-duration:3.6s"></span><span class="duty-spark" style="left:6%;top:13%;width:1.5px;height:1.5px;animation-delay:.9s;animation-duration:2.9s"></span>
-      <div class="tot g1"><div class="lab">1~12일</div><div class="num"><span id="t1">0</span><small>명</small></div></div>
-      <div class="tot g2"><div class="lab">13~23일</div><div class="num"><span id="t2">0</span><small>명</small></div></div>
-      <div class="tot g3"><div class="lab">24일</div><div class="num"><span id="t3">0</span><small>명</small></div></div>
-      <div class="tot all"><div class="lab">전체</div><div class="num"><span id="tall">0</span><small>명</small></div></div>
     </div>
   </div>
 
   <div class="duty-next" id="emptyWrap">
-    <div class="duty-next-label">아직 이름이 없는 반</div>
+    <div class="duty-next-label" id="emptyLabel"></div>
     <div class="duty-next-names" id="emptyList"></div>
   </div>
 
-  <div class="rules">
-    <!-- ★ 1번은 휴대폰(360px)에서도 한 줄에 들어가야 한다 — 쉼표 안내는 2번으로 옮겼다 -->
-    <div class="rule"><span class="n">1</span><span class="t">참여일수 칸에 이름을 <b>한 줄에 한 명</b>씩 적어 주세요.</span></div>
-    <div class="rule"><span class="n">2</span><span class="t">쉼표로 나눠 써도 됩니다. 적는 즉시 <b>칸 · 반 · 전체</b> 인원이 세어집니다.</span></div>
-    <div class="rule"><span class="n">3</span><span class="t">한 사람이 두 구간에 겹쳐 있으면 <b>붉은 글씨로 알려</b> 드립니다.</span></div>
-  </div>
+  <div class="rules" id="rules"></div>
 
   <div id="sections"></div>
 
   <div class="week" style="margin-top:34px">
-    <div class="wtitle"><h2>반별 집계표</h2><span class="ln"></span></div>
+    <div class="wtitle"><h2 id="sumTitle"></h2><span class="ln"></span></div>
     <div class="tablewrap"><table class="sum" id="sumtable"></table></div>
   </div>
 
+  <div class="week" id="rosterWrap" style="display:none">
+    <div class="wtitle"><h2 id="rosterTitle"></h2><span class="cnt" id="rosterCnt"></span><span class="ln"></span></div>
+    <div class="roster" id="roster"></div>
+  </div>
+
   <div class="footer">
-    <div class="btns">
+    <div class="btns" id="btns">
       <button type="button" class="sync" id="btnSync">최신 내용 불러오기</button>
       <button type="button" class="sync" id="btnCopy">요약 복사</button>
       <button type="button" class="sync" id="btnCsv">CSV 내려받기</button>
       <button type="button" class="sync" id="btnPrint">인쇄</button>
-      <button type="button" class="sync danger" id="btnClear">전체 지우기</button>
     </div>
     <div class="status" id="savedAt"></div>
     <p class="tip" id="tipText"></p>
@@ -343,43 +381,135 @@
 (function(){
   "use strict";
 
-  /* ───────────────────────────────────────────────
-     ▣ 설정 — 머리말 문구·구간·반 목록은 여기만 고칩니다.
-       (화면·집계표·CSV·요약이 전부 이 값에서 만들어집니다)
-
-     ★ API_URL — 여럿이 함께 적으려면 구글 시트 주소를 넣습니다.
-       설치_안내.md 를 따라 만든 뒤 마지막에 나오는 웹 앱 주소
-       (https://script.google.com/macros/s/....../exec) 를 따옴표 안에
-       붙여 넣으세요. 비워 두면 '이 기기에만' 저장됩니다.
-
-       ⚠️ 반 목록·구간을 고치면 apps_script/Code.gs 의 GROUPS·SECTIONS 도
-          같이 고치고 시트 메뉴에서 「설치하기」를 다시 실행해야 합니다.
-     ─────────────────────────────────────────────── */
+  /* ═══════════════════════════════════════════════════════════════
+     ▣ 설정 — 여기 손으로 고치지 마세요.
+       events/<이름>/config.json 을 고치고 `python make.py <이름>` 을 다시 돌리면
+       이 자리와 apps_script/Code.gs 가 **함께** 바뀝니다.
+       (한쪽만 고치면 화면과 시트의 반이 어긋납니다 — 그래서 한 자리에서 만듭니다)
+     ═══════════════════════════════════════════════════════════════ */
   var CONFIG = {
-    API_URL: "https://script.google.com/macros/s/AKfycbxL5Bsz_PMplfohn4yE2W9hGyA7PYGKJn0UMf05i928gB4p5_n1i05ay02gmwqisy4X/exec",
-    eyebrow: "2026 말씀으로 여는 여름",
-    title:   "큐티하고 수박먹자",
-    sub:     "각 반의 참여일수 칸에 이름을 적으면 <b>인원수가 자동 계산</b> 됩니다.",
-    verse:   "인천 온누리 교회 영아1부",
-    groups: [
-      { key:"g1", label:"1~12일"  },
-      { key:"g2", label:"13~23일" },
-      { key:"g3", label:"24일"    }
-    ],
-    sections: [
-      { name:"사랑", classes:[2,3] },              // 사랑1반은 없다
-      { name:"소망", classes:[1,2,3,4,5] },
-      { name:"믿음", classes:[1,2,3,4,5,6,7] }
-    ]
-  };
-  var STORE_KEY = "qt_watermelon_v1";
+  "key": "qt_watermelon",
+  "apiUrl": "https://script.google.com/macros/s/AKfycbxL5Bsz_PMplfohn4yE2W9hGyA7PYGKJn0UMf05i928gB4p5_n1i05ay02gmwqisy4X/exec",
+  "storeKey": "qt_watermelon_v1",
+  "csvPrefix": "큐티수박_참여인원",
+  "header": {
+    "eyebrow": "2026 말씀으로 여는 여름",
+    "title": "큐티하고 수박먹자",
+    "sub": "각 반의 참여일수 칸에 이름을 적으면 \u003cb>인원수가 자동 계산\u003c/b> 됩니다.",
+    "verse": "인천 온누리 교회 영아1부",
+    "emblem": "watermelon"
+  },
+  "rules": [
+    "참여일수 칸에 이름을 \u003cb>한 줄에 한 명\u003c/b>씩 적어 주세요.",
+    "쉼표로 나눠 써도 됩니다. 적는 즉시 \u003cb>칸 · 반 · 전체\u003c/b> 인원이 세어집니다.",
+    "한 사람이 두 구간에 겹쳐 있으면 \u003cb>붉은 글씨로 알려\u003c/b> 드립니다."
+  ],
+  "words": {
+    "unit": "반",
+    "unitHead": "반",
+    "rowTotalHead": "반 합계",
+    "groupHead": "구간",
+    "countHead": "인원",
+    "nameHead": "이름",
+    "sectionTitle": "{name}반",
+    "subTotal": "소계",
+    "grandTotal": "전체 합계",
+    "sumWord": "합계",
+    "person": "명",
+    "allLabel": "전체",
+    "totalCap": "참여 인원",
+    "sumTitle": "반별 집계표",
+    "rosterTitle": "참여일수별 명단",
+    "rosterEmpty": "아직 없습니다",
+    "emptyLabel": "아직 이름이 없는 반",
+    "emptyNone": "14개 반 모두 이름이 들어왔습니다",
+    "dupWarn": "같은 반에 이름이 두 번 이상 있습니다",
+    "placeholder": "이름"
+  },
+  "options": {
+    "showRoster": true,
+    "showDup": true,
+    "allowClear": false
+  }
+};
+  var LAYOUT = {
+  "groups": [
+    {
+      "key": "g1",
+      "label": "1~12일",
+      "color": "#6f8f5a",
+      "lab": "#bcd6a6"
+    },
+    {
+      "key": "g2",
+      "label": "13~23일",
+      "color": "#c98a2e",
+      "lab": "#e8c184"
+    },
+    {
+      "key": "g3",
+      "label": "24일",
+      "color": "#a8543a",
+      "lab": "#e5a894"
+    }
+  ],
+  "sections": [
+    {
+      "name": "사랑",
+      "title": "사랑반",
+      "classes": [
+        "사랑2반",
+        "사랑3반"
+      ]
+    },
+    {
+      "name": "소망",
+      "title": "소망반",
+      "classes": [
+        "소망1반",
+        "소망2반",
+        "소망3반",
+        "소망4반",
+        "소망5반"
+      ]
+    },
+    {
+      "name": "믿음",
+      "title": "믿음반",
+      "classes": [
+        "믿음1반",
+        "믿음2반",
+        "믿음3반",
+        "믿음4반",
+        "믿음5반",
+        "믿음6반",
+        "믿음7반"
+      ]
+    }
+  ]
+};
+  var GROUPS = LAYOUT.groups, SECTIONS = LAYOUT.sections;
+  var W = CONFIG.words;
+  var STORE_KEY = CONFIG.storeKey;
 
-  var GROUPS = CONFIG.groups, SECTIONS = CONFIG.sections;
+  /* 이름 세기 — ⚠️ Code.gs 의 것과 **글자 하나까지 같아야** 한다(make.py 가 같은 자리에서 심는다).
+     줄바꿈·쉼표로 나누고 빈 칸은 버린다. 공백은 구분자가 아니다(「김 철수」가 두 명이 되면 안 된다). */
+function splitNames(text){
+  return String(text == null ? "" : text)
+    .split(/[\n,、]+/)
+    .map(function(s){ return s.replace(/\s+/g, " ").trim(); })
+    .filter(function(s){ return s.length > 0; });
+}
+  var names = splitNames;
 
-  document.getElementById("hEyebrow").textContent = CONFIG.eyebrow;
-  document.getElementById("hTitle").textContent   = CONFIG.title;
-  document.getElementById("hSub").innerHTML       = CONFIG.sub;
-  document.getElementById("hVerse").textContent   = CONFIG.verse;
+  document.getElementById("hEyebrow").textContent = CONFIG.header.eyebrow;
+  document.getElementById("hTitle").textContent   = CONFIG.header.title;
+  document.getElementById("hSub").innerHTML       = CONFIG.header.sub;
+  document.getElementById("hVerse").textContent   = CONFIG.header.verse;
+  document.getElementById("dutyCap").textContent  = W.totalCap;
+  document.getElementById("sumTitle").textContent = W.sumTitle;
+  document.getElementById("emptyLabel").textContent = W.emptyLabel;
+  if(CONFIG.header.emblem !== "watermelon"){ document.getElementById("skyEmblem").remove(); }
 
   // 하늘의 잔별
   var STARS = [[8,14,1.6],[16,32,1.1],[24,10,1.4],[31,44,1],[38,22,1.8],[47,8,1.1],
@@ -390,12 +520,27 @@
            's;animation-delay:' + (i*0.33).toFixed(2) + 's"></div>';
   }).join("");
 
-  // ── 이름 세기: 줄바꿈·쉼표로 나누고 빈 칸은 버린다 (공백은 구분자가 아니다) ──
-  function names(text){
-    return String(text || "")
-      .split(/[\n,、]+/)
-      .map(function(s){ return s.replace(/\s+/g, " ").trim(); })
-      .filter(function(s){ return s.length > 0; });
+  // 안내 문구
+  document.getElementById("rules").innerHTML = CONFIG.rules.map(function(t, i){
+    return '<div class="rule"><span class="n">' + (i+1) + '</span><span class="t">' + t + '</span></div>';
+  }).join("");
+
+  // 합계 카드 · 떠 있는 띠 (구간 수만큼)
+  document.getElementById("dutyPill").insertAdjacentHTML("beforeend",
+    GROUPS.map(function(g){
+      return '<div class="tot" data-g="' + g.key + '"><div class="lab">' + g.label +
+             '</div><div class="num"><span data-tot="' + g.key + '">0</span><small>' + W.person + '</small></div></div>';
+    }).join("") +
+    '<div class="tot all"><div class="lab">' + W.allLabel + '</div><div class="num"><span data-tot="__all">0</span><small>' +
+    W.person + '</small></div></div>');
+
+  document.getElementById("barIn").innerHTML =
+    GROUPS.map(function(g){ return '<span><i>' + g.label + '</i><b data-bar="' + g.key + '">0</b></span>'; }).join("") +
+    '<span class="all"><i>' + W.allLabel + '</i><b data-bar="__all">0</b>' + W.person + '</span>';
+
+  function setTot(key, v){
+    document.querySelector('[data-tot="' + key + '"]').textContent = v;
+    document.querySelector('[data-bar="' + key + '"]').textContent = v;
   }
 
   // ── 화면 짓기 ──
@@ -405,29 +550,30 @@
   SECTIONS.forEach(function(sec){
     var block = document.createElement("div");
     block.className = "week";
-    block.innerHTML = '<div class="wtitle"><h2>' + sec.name + '반</h2>' +
-                      '<span class="cnt" data-seccnt="' + sec.name + '">0명</span>' +
+    block.innerHTML = '<div class="wtitle"><h2>' + sec.title + '</h2>' +
+                      '<span class="cnt" data-seccnt="' + sec.name + '">0' + W.person + '</span>' +
                       '<span class="ln"></span></div>';
     var grid = document.createElement("div");
     grid.className = "grid";
     block.appendChild(grid);
     host.appendChild(block);
 
-    sec.classes.forEach(function(no){
-      var clsName = sec.name + no + "반";
+    sec.classes.forEach(function(clsName){
       var card = document.createElement("div");
       card.className = "card";
       card.dataset.cls = clsName;
-      card.innerHTML = '<h3><span>' + clsName + '</span><span class="cnt">합계 <b>0</b>명</span></h3>';
+      card.innerHTML = '<h3><span>' + clsName + '</span><span class="cnt">' + W.sumWord +
+                       ' <b>0</b>' + W.person + '</span></h3>';
 
       var cols = document.createElement("div");
       cols.className = "cols";
       GROUPS.forEach(function(g){
         var col = document.createElement("div");
-        col.className = "col " + g.key;
+        col.className = "col";
+        col.dataset.g = g.key;
         col.innerHTML =
           '<div class="hd"><span class="dot"></span><span>' + g.label + '</span><span class="n">0</span></div>' +
-          '<textarea placeholder="이름"></textarea>';
+          '<textarea placeholder="' + W.placeholder + '"></textarea>';
         cols.appendChild(col);
         cells.push({
           id: clsName + "|" + g.key, cls: clsName, group: g.key, sec: sec.name,
@@ -447,25 +593,52 @@
   // ── 집계표 뼈대 ──
   var table = document.getElementById("sumtable");
   (function(){
-    var html = "<thead><tr><th>반</th>";
+    var html = "<thead><tr><th>" + W.unitHead + "</th>";
     GROUPS.forEach(function(g){ html += "<th>" + g.label + "</th>"; });
-    html += "<th>반 합계</th></tr></thead><tbody>";
+    html += "<th>" + W.rowTotalHead + "</th></tr></thead><tbody>";
     SECTIONS.forEach(function(sec){
-      sec.classes.forEach(function(no){
-        var c = sec.name + no + "반";
-        html += '<tr data-row="' + c + '"><td class="name">' + c + "</td>";
+      sec.classes.forEach(function(cls){
+        html += '<tr data-row="' + cls + '"><td class="name">' + cls + "</td>";
         GROUPS.forEach(function(){ html += "<td>0</td>"; });
         html += "<td>0</td></tr>";
       });
-      html += '<tr class="subtot" data-sub="' + sec.name + '"><td class="name">' + sec.name + " 소계</td>";
+      html += '<tr class="subtot" data-sub="' + sec.name + '"><td class="name">' + sec.name + " " + W.subTotal + "</td>";
       GROUPS.forEach(function(){ html += "<td>0</td>"; });
       html += "<td>0</td></tr>";
     });
-    html += '<tr class="grand"><td class="name">전체 합계</td>';
+    html += '<tr class="grand"><td class="name">' + W.grandTotal + "</td>";
     GROUPS.forEach(function(){ html += "<td>0</td>"; });
     html += "<td>0</td></tr></tbody>";
     table.innerHTML = html;
   })();
+
+  /* ── 구간별 명단 뼈대 ──
+     숫자표 아래에 「그래서 누가」를 둔다. 칸에 적힌 차례 그대로(반 순서) 쌓는다. */
+  var rosterOn = !!CONFIG.options.showRoster;
+  var rosterEls = {};
+  if(rosterOn){
+    document.getElementById("rosterWrap").style.display = "";
+    document.getElementById("rosterTitle").textContent = W.rosterTitle;
+    var rhost = document.getElementById("roster");
+    GROUPS.forEach(function(g){
+      var col = document.createElement("div");
+      col.className = "rcol";
+      col.dataset.g = g.key;
+      col.innerHTML = '<div class="rhd"><span class="dot"></span><span>' + g.label +
+                      '</span><span class="n">0</span></div><ol class="rlist"></ol>';
+      rhost.appendChild(col);
+      rosterEls[g.key] = { n: col.querySelector(".rhd .n"), list: col.querySelector(".rlist") };
+    });
+  }
+
+  // 「사랑2반」 → 「사랑2」 (명단 칸은 좁다)
+  function shortCls(cls){
+    var u = W.unit;
+    return (u && cls.length > u.length && cls.slice(-u.length) === u) ? cls.slice(0, -u.length) : cls;
+  }
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
 
   // ── 다시 계산 ──
   var lastData = null;
@@ -480,8 +653,8 @@
   }
 
   function recalc(){
-    var byCell = {}, groupTot = {}, clsTot = {};
-    GROUPS.forEach(function(g){ groupTot[g.key] = 0; });
+    var byCell = {}, groupTot = {}, clsTot = {}, roster = {};
+    GROUPS.forEach(function(g){ groupTot[g.key] = 0; roster[g.key] = []; });
     var mh = minH();
 
     cells.forEach(function(c){
@@ -492,6 +665,7 @@
       c.nEl.classList.toggle("has", list.length > 0);
       c.col.classList.toggle("filled", list.length > 0);
       groupTot[c.group] += list.length;
+      list.forEach(function(n){ roster[c.group].push({ name: n, cls: c.cls }); });
       if(!clsTot[c.cls]) clsTot[c.cls] = {sum:0};
       clsTot[c.cls][c.group] = list.length;
       clsTot[c.cls].sum += list.length;
@@ -511,10 +685,10 @@
           seen[n] = true;
         });
       });
-      var dupList = Object.keys(dups);
+      var dupList = CONFIG.options.showDup ? Object.keys(dups) : [];
       var box = card.querySelector(".dup");
       if(dupList.length){
-        box.textContent = "같은 반에 이름이 두 번 이상 있습니다 — " + dupList.join(", ");
+        box.textContent = W.dupWarn + " — " + dupList.join(", ");
         box.style.display = "block";
         card.classList.add("hasdup");
       }else{
@@ -527,8 +701,7 @@
     SECTIONS.forEach(function(sec){
       var sub = {sum:0};
       GROUPS.forEach(function(g){ sub[g.key] = 0; });
-      sec.classes.forEach(function(no){
-        var cls = sec.name + no + "반";
+      sec.classes.forEach(function(cls){
         var tr = table.querySelector('tr[data-row="' + cls + '"]');
         var t = clsTot[cls];
         GROUPS.forEach(function(g, i){
@@ -543,7 +716,7 @@
       var trs = table.querySelector('tr[data-sub="' + sec.name + '"]');
       GROUPS.forEach(function(g, i){ trs.cells[i + 1].textContent = sub[g.key]; });
       trs.cells[GROUPS.length + 1].textContent = sub.sum;
-      document.querySelector('[data-seccnt="' + sec.name + '"]').textContent = sub.sum + "명";
+      document.querySelector('[data-seccnt="' + sec.name + '"]').textContent = sub.sum + W.person;
     });
 
     var grand = 0;
@@ -552,20 +725,30 @@
     GROUPS.forEach(function(g, i){ trg.cells[i + 1].textContent = groupTot[g.key]; });
     trg.cells[GROUPS.length + 1].textContent = grand;
 
-    document.getElementById("t1").textContent = groupTot.g1;
-    document.getElementById("t2").textContent = groupTot.g2;
-    document.getElementById("t3").textContent = groupTot.g3;
-    document.getElementById("tall").textContent = grand;
-    document.getElementById("b1").textContent = groupTot.g1;
-    document.getElementById("b2").textContent = groupTot.g2;
-    document.getElementById("b3").textContent = groupTot.g3;
-    document.getElementById("ball").textContent = grand;
+    GROUPS.forEach(function(g){ setTot(g.key, groupTot[g.key]); });
+    setTot("__all", grand);
+
+    // 구간별 명단
+    if(rosterOn){
+      GROUPS.forEach(function(g){
+        var el = rosterEls[g.key], list = roster[g.key];
+        el.n.textContent = list.length;
+        el.n.classList.toggle("has", list.length > 0);
+        el.list.innerHTML = list.length
+          ? list.map(function(p){
+              return '<li><span class="nm">' + esc(p.name) + '</span><span class="cl">' +
+                     esc(shortCls(p.cls)) + '</span></li>';
+            }).join("")
+          : '<li class="none">' + W.rosterEmpty + '</li>';
+      });
+      document.getElementById("rosterCnt").textContent = grand + W.person;
+    }
 
     document.getElementById("emptyList").textContent =
-      empties.length ? empties.join(" · ") : "12개 반 모두 이름이 들어왔습니다";
+      empties.length ? empties.join(" · ") : W.emptyNone;
     document.getElementById("emptyWrap").style.opacity = empties.length ? "1" : ".72";
 
-    lastData = {byCell:byCell, clsTot:clsTot, groupTot:groupTot, grand:grand};
+    lastData = {byCell:byCell, clsTot:clsTot, groupTot:groupTot, grand:grand, roster:roster};
   }
 
   /* ── 저장소 ────────────────────────────────────────────────
@@ -573,7 +756,7 @@
      서버는 줄 단위로 저장하므로 서로 다른 반을 동시에 적어도 지워지지 않습니다.
      인터넷이 끊겨도 잃지 않도록 localStorage 에도 늘 함께 남깁니다.
      ──────────────────────────────────────────────────────── */
-  function shared(){ return !!CONFIG.API_URL; }
+  function shared(){ return !!CONFIG.apiUrl; }
 
   var cellById = {};
   cells.forEach(function(c){ cellById[c.id] = c; });
@@ -604,7 +787,7 @@
   // 읽기는 JSONP — 구글 앱스 스크립트는 CORS 를 안 붙여 주므로 이 길로 받아야 한다
   function jsonpGet(url){
     return new Promise(function(resolve, reject){
-      var cb = "__qtcb_" + Math.random().toString(36).slice(2);
+      var cb = "__tallycb_" + Math.random().toString(36).slice(2);
       var sep = url.indexOf("?") >= 0 ? "&" : "?";
       var s = document.createElement("script");
       var timer = setTimeout(function(){ cleanup(); reject(new Error("timeout")); }, 15000);
@@ -618,7 +801,7 @@
 
   // 쓰기는 no-cors POST — 답을 읽을 수는 없지만 서버에는 확실히 닿는다
   function post(body){
-    return fetch(CONFIG.API_URL, {
+    return fetch(CONFIG.apiUrl, {
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },   // preflight 를 부르지 않는 형식
@@ -668,7 +851,7 @@
       return Promise.resolve();
     }
     if(!quiet) setStatus("불러오는 중…");
-    return jsonpGet(CONFIG.API_URL).then(function(remote){
+    return jsonpGet(CONFIG.apiUrl).then(function(remote){
       applyRemote(remote);
       recalc();
       saveLocal();
@@ -708,10 +891,9 @@
 
   // ── 내보내기 ──
   function csv(){
-    var rows = [["반", "구간", "인원", "이름"]];
+    var rows = [[W.unitHead, W.groupHead, W.countHead, W.nameHead]];
     SECTIONS.forEach(function(sec){
-      sec.classes.forEach(function(no){
-        var cls = sec.name + no + "반";
+      sec.classes.forEach(function(cls){
         GROUPS.forEach(function(g){
           var list = lastData.byCell[cls + "|" + g.key];
           rows.push([cls, g.label, list.length, list.join(" ")]);
@@ -719,8 +901,8 @@
       });
     });
     rows.push([]);
-    GROUPS.forEach(function(g){ rows.push(["합계", g.label, lastData.groupTot[g.key], ""]); });
-    rows.push(["합계", "전체", lastData.grand, ""]);
+    GROUPS.forEach(function(g){ rows.push([W.sumWord, g.label, lastData.groupTot[g.key], ""]); });
+    rows.push([W.sumWord, W.allLabel, lastData.grand, ""]);
     return rows.map(function(r){
       return r.map(function(v){
         v = String(v == null ? "" : v);
@@ -730,18 +912,27 @@
   }
 
   function summaryText(){
-    var L = [CONFIG.title + " — 참여 인원", ""];
+    var L = [CONFIG.header.title + " — " + W.totalCap, ""];
     SECTIONS.forEach(function(sec){
-      sec.classes.forEach(function(no){
-        var cls = sec.name + no + "반", t = lastData.clsTot[cls];
-        L.push(cls + " : " + GROUPS.map(function(g){ return g.label + " " + t[g.key] + "명"; }).join(" / ") +
-               " (합 " + t.sum + "명)");
+      sec.classes.forEach(function(cls){
+        var t = lastData.clsTot[cls];
+        L.push(cls + " : " + GROUPS.map(function(g){ return g.label + " " + t[g.key] + W.person; }).join(" / ") +
+               " (" + W.sumWord + " " + t.sum + W.person + ")");
       });
       L.push("");
     });
-    L.push("── 전체 ──");
-    GROUPS.forEach(function(g){ L.push(g.label + " " + lastData.groupTot[g.key] + "명"); });
-    L.push("전체 " + lastData.grand + "명");
+    L.push("── " + W.allLabel + " ──");
+    GROUPS.forEach(function(g){ L.push(g.label + " " + lastData.groupTot[g.key] + W.person); });
+    L.push(W.allLabel + " " + lastData.grand + W.person);
+    if(CONFIG.options.showRoster){
+      L.push("");
+      L.push("── " + W.rosterTitle + " ──");
+      GROUPS.forEach(function(g){
+        var list = lastData.roster[g.key];
+        L.push("[" + g.label + " " + list.length + W.person + "] " +
+               list.map(function(p){ return p.name + "(" + shortCls(p.cls) + ")"; }).join(", "));
+      });
+    }
     return L.join("\n");
   }
 
@@ -753,7 +944,7 @@
                 String(d.getDate()).padStart(2, "0");
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "큐티수박_참여인원_" + stamp + ".csv";
+    a.download = CONFIG.csvPrefix + "_" + stamp + ".csv";
     document.body.appendChild(a);
     a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -786,29 +977,42 @@
   });
 
   document.getElementById("btnPrint").addEventListener("click", function(){ window.print(); });
-
   document.getElementById("btnSync").addEventListener("click", function(){ sync(false); });
 
-  document.getElementById("btnClear").addEventListener("click", function(){
-    var msg = shared()
-      ? "12개 반의 이름을 모두 지웁니다.\n\n※ 나 혼자가 아니라 함께 보는 표에서 지워집니다.\n되돌릴 수 없습니다. 계속할까요?"
-      : "입력한 이름을 모두 지웁니다. 되돌릴 수 없습니다. 계속할까요?";
-    if(!confirm(msg)) return;
-    cells.forEach(function(c){ c.ta.value = ""; delete dirty[c.id]; });
-    recalc();
-    saveLocal();
-    if(shared()){
-      pushAll().then(function(){ setStatus("모두 지웠습니다 · " + hhmm()); })
-               .catch(function(){ setStatus("지우기 실패 — 인터넷을 확인해 주세요"); });
-    }
-  });
+  /* 「전체 지우기」는 설정으로 켜는 것이다(기본 꺼짐).
+     주소를 아는 사람 누구나 누를 수 있어 한 번에 모두를 잃을 수 있기 때문이다. */
+  if(CONFIG.options.allowClear){
+    var btnClear = document.createElement("button");
+    btnClear.type = "button";
+    btnClear.className = "sync danger";
+    btnClear.textContent = "전체 지우기";
+    document.getElementById("btns").appendChild(btnClear);
+    btnClear.addEventListener("click", function(){
+      var n = cells.length / GROUPS.length;
+      var msg = shared()
+        ? n + "개 " + W.unitHead + "의 이름을 모두 지웁니다.\n\n※ 나 혼자가 아니라 함께 보는 표에서 지워집니다.\n되돌릴 수 없습니다. 계속할까요?"
+        : "입력한 이름을 모두 지웁니다. 되돌릴 수 없습니다. 계속할까요?";
+      if(!confirm(msg)) return;
+      cells.forEach(function(c){ c.ta.value = ""; delete dirty[c.id]; });
+      recalc();
+      saveLocal();
+      if(shared()){
+        pushAll().then(function(){ setStatus("모두 지웠습니다 · " + hhmm()); })
+                 .catch(function(){ setStatus("지우기 실패 — 인터넷을 확인해 주세요"); });
+      }
+    });
+  }
 
-  // ── 스크롤하면 뜨는 합계 띠 ──
+  /* ── 스크롤하면 뜨는 합계 띠 ──
+     ★ 「집계표가 화면에 들어오면 치운다」가 뜻이다. 거기서부터는 숫자가 이미 표에 있고,
+       띠는 표·명단의 머리를 가린다.
+     ⚠️ 예전에는 '문서 끝에서 240px' 로 재었는데, 표 **뒤에** 명단이 붙자 그 어림이 어긋났다
+       (끝은 멀어졌는데 표는 이미 지나갔다). 잰다면 문서 길이가 아니라 **표 자리**를 재야 한다. */
   var bar = document.getElementById("bar");
+  var sumBlock = document.getElementById("sumtable");
   window.addEventListener("scroll", function(){
-    // 맨 아래(집계표·단추)에 닿으면 띠를 치운다 — 거기선 표가 이미 보이고, 단추를 가린다
-    var atEnd = window.scrollY + window.innerHeight > document.body.scrollHeight - 240;
-    bar.classList.toggle("on", window.scrollY > 360 && !atEnd);
+    var reached = sumBlock.getBoundingClientRect().top < window.innerHeight - 60;
+    bar.classList.toggle("on", window.scrollY > 360 && !reached);
   }, {passive:true});
 
   // 화면 폭이 바뀌면(가로↔세로 돌리기 포함) 칸 높이를 다시 잡는다
@@ -823,7 +1027,7 @@
   recalc();
   document.getElementById("tipText").innerHTML = shared()
     ? "적는 즉시 <b>모두가 보는 표</b>에 저장됩니다. 다른 사람이 적은 내용은 저절로 따라옵니다.<br>표 전체가 필요하면 <b>CSV 내려받기</b>나 <b>요약 복사</b>를 쓰세요."
-    : "입력한 이름은 이 브라우저에만 저장됩니다.<br>여럿이 함께 적으려면 공유 주소(API_URL)를 넣어 주세요.";
+    : "입력한 이름은 이 브라우저에만 저장됩니다.<br>여럿이 함께 적으려면 공유 주소(apiUrl)를 넣어 주세요.";
   sync(false);          // 서버 내용으로 맞춘다
 })();
 </script>
