@@ -14,103 +14,117 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍉</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Brush+Script&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;}
   :root{
     color-scheme: light;
-    --paper:#f4ecdb; --card:#fbf6ec; --ink:#322b21; --soft:#7c6e58;
-    --line:#ddcdac; --clay:#a8543a; --gold:#b8893f;
-    --serif:'Gowun Batang','맑은 고딕','Malgun Gothic',serif;
-    --body:'Gowun Dodum','맑은 고딕','Malgun Gothic',sans-serif;
-    --script:'Nanum Pen Script','맑은 고딕','Malgun Gothic',cursive;
+    --paper:#f3efe2; --card:#fdfbf3; --ink:#232b22; --soft:#7b8070;
+    --line:#e1d9c1; --deep:#123229; --deep2:#0a211c; --gold:#a8862f; --champ:#d9bd7f; --coral:#c65746;
+    --serif:'Hahmlet','맑은 고딕','Malgun Gothic',serif;
+    --body:'IBM Plex Sans KR','맑은 고딕','Malgun Gothic',sans-serif;
+    --script:'Nanum Brush Script','맑은 고딕','Malgun Gothic',cursive;
   }
   body{
     font-family:var(--body); color:var(--ink); word-break:keep-all;
     min-height:100vh; padding:0 14px 70px;
     background:
-      radial-gradient(circle at 18% 0%, #faf3e3 0%, transparent 55%),
-      radial-gradient(circle at 92% 8%, #f6ecd6 0%, transparent 50%),
-      linear-gradient(180deg,#f4ecdb,#ece0c6);
+      radial-gradient(circle at 14% 0%, #faf6e9 0%, transparent 52%),
+      radial-gradient(circle at 90% 8%, #edeeda 0%, transparent 48%),
+      linear-gradient(180deg,#f3efe2,#e8e3ce);
   }
   .wrap{max-width:1040px;margin:0 auto;}
 
-  /* ── 상단 여름 하늘 헤더 ── */
-  .sky{position:relative;overflow:hidden;margin:0 -14px 0;padding:44px 22px 40px;border-radius:0 0 30px 30px;
-    background:linear-gradient(168deg,#3f92c4 0%,#7dbcdd 38%,#e9c98d 82%,#f3dcae 100%);}
+  /* ── 상단 헤더: 한여름 밤의 정원 ──
+     깊은 에메랄드 하늘에 금빛 반딧불 · 달 · 수박. 안쪽 금 헤어라인이 '초대장' 느낌을 만든다. */
+  .sky{position:relative;overflow:hidden;margin:0 -14px 0;padding:50px 22px 46px;border-radius:0 0 34px 34px;
+    background:
+      radial-gradient(circle at 80% 26%, rgba(217,189,127,.22) 0%, transparent 42%),
+      radial-gradient(circle at 8% 92%, rgba(64,128,96,.45) 0%, transparent 55%),
+      linear-gradient(158deg,#1d4c3b 0%,#123229 46%,#0a211c 100%);}
+  .sky::after{content:"";position:absolute;inset:11px;border:1px solid rgba(217,189,127,.32);
+    border-radius:2px 2px 26px 26px;pointer-events:none;z-index:2;}
   .sky-stars{position:absolute;inset:0;z-index:0;}
-  .sky-star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite;}
+  .sky-star{position:absolute;border-radius:50%;background:#ffe9ae;
+    box-shadow:0 0 8px 2px rgba(255,233,174,.55);animation:twinkle 3s ease-in-out infinite;}
   .sky-disc{position:absolute;right:12%;top:22%;width:52px;height:52px;border-radius:50%;z-index:1;
-    background:#fff3c4;box-shadow:0 0 46px 18px rgba(255,240,180,.6);animation:drift 7s ease-in-out infinite;}
-  /* ★ 아래 금빛 합계 카드가 하늘 바닥을 덮는다(데스크톱 22px·휴대폰 16px) + 기울임 때문에
+    background:radial-gradient(circle at 38% 34%,#fdf2cd,#eed9a0 68%,#dfc384);
+    box-shadow:0 0 52px 20px rgba(233,205,140,.4);animation:drift 7s ease-in-out infinite;}
+  /* ★ 아래 합계 카드가 하늘 바닥을 덮는다(데스크톱 22px·휴대폰 16px) + 기울임 때문에
      제 상자보다 아래로 더 나온다 → bottom 은 그만큼 띄워야 그림이 온전히 보인다 */
-  .sky-melon{position:absolute;right:5%;bottom:14px;width:118px;z-index:1;opacity:.95;
+  .sky-melon{position:absolute;right:5%;bottom:14px;width:118px;z-index:1;opacity:.97;
+    filter:drop-shadow(0 8px 18px rgba(0,0,0,.35));
     transform:rotate(-12deg);animation:drift 9s ease-in-out infinite;}
-  .sky-scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 72%);}
+  .sky-scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 68%);pointer-events:none;}
   .sky-in{position:relative;z-index:3;max-width:1040px;margin:0 auto;padding-right:120px;}
-  .eyebrow{letter-spacing:.18em;font-size:10.5px;color:rgba(255,255,255,.85);text-transform:uppercase;
-    font-weight:700;margin-bottom:8px;text-shadow:0 1px 6px rgba(0,0,0,.3);}
-  .title{font-family:var(--serif);font-weight:700;font-size:clamp(28px,8vw,42px);line-height:1.14;color:#fff;
-    text-shadow:0 1px 12px rgba(0,0,0,.35);}
-  .sub{color:rgba(255,255,255,.94);margin:11px 0 0;font-size:13.5px;line-height:1.65;max-width:440px;
-    text-shadow:0 1px 6px rgba(0,0,0,.3);}
-  .sub b{color:#fff;}
-  .verse{font-family:var(--script);color:rgba(255,255,255,.96);font-size:clamp(24px,7vw,32px);
-    margin:10px 0 0;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.32);}
-  @media (max-width:640px){ .sky-in{padding-right:0} .sky-melon{width:84px;opacity:.85;right:-6px;bottom:30px} }
+  .eyebrow{display:flex;align-items:center;gap:10px;letter-spacing:.3em;font-size:10.5px;
+    color:rgba(217,189,127,.92);font-weight:700;margin-bottom:12px;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,189,127,.75));}
+  .eyebrow::after{content:"";flex:0 1 60px;height:1px;background:linear-gradient(90deg,rgba(217,189,127,.75),transparent);}
+  .title{font-family:var(--serif);font-weight:700;font-size:clamp(30px,8vw,46px);line-height:1.22;
+    background:linear-gradient(112deg,#f8eed6 12%,#e9d19d 38%,#fdf7e4 58%,#d9bd7f 88%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-fill-color:transparent;}
+  .sub{color:rgba(238,240,226,.88);margin:13px 0 0;font-size:13.5px;line-height:1.7;max-width:440px;}
+  .sub b{color:#f2e3b9;font-weight:700;}
+  .verse{font-family:var(--script);color:#e8d29e;font-size:clamp(26px,7vw,36px);
+    margin:12px 0 0;line-height:1.15;text-shadow:0 1px 10px rgba(0,0,0,.3);}
+  @media (max-width:640px){ .sky-in{padding-right:0} .sky-melon{width:84px;opacity:.88;right:-4px;bottom:30px} }
 
-  /* ── 합계 (금빛 카드) ── */
+  /* ── 합계 (아이보리 × 골드 카드) ── */
   .duty{max-width:620px;margin:-22px auto 12px;position:relative;z-index:4;border-radius:22px;padding:14px;
-    background:linear-gradient(165deg,#fffdf7,#fbf2df);
-    border:1px solid #eee0c2;box-shadow:0 12px 30px rgba(120,90,30,.18);}
-  .duty-cap{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:13.5px;font-weight:700;
-    color:var(--clay);letter-spacing:.06em;margin:3px 5px 11px;}
-  .duty-cap::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(184,137,63,.35),transparent);}
+    background:linear-gradient(170deg,#fffdf6,#f7f1dd);
+    border:1px solid rgba(168,134,47,.35);
+    box-shadow:0 18px 40px rgba(18,49,42,.18), inset 0 0 0 1px rgba(255,255,255,.6);}
+  .duty-cap{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:13.5px;font-weight:600;
+    color:#1c4335;letter-spacing:.1em;margin:3px 5px 11px;}
+  .duty-cap::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(168,134,47,.45),transparent);}
   .duty-live{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:0 0 auto;animation:pulse 1.8s infinite;}
-  .duty-pill{position:relative;overflow:hidden;border-radius:16px;padding:16px 18px 17px;color:#f4ecd9;
-    background:linear-gradient(160deg,#564833 0%,#3a3020 100%);box-shadow:0 8px 22px rgba(60,45,20,.24);
+  .duty-pill{position:relative;overflow:hidden;border-radius:16px;padding:16px 18px 17px;color:#ebe4cd;
+    background:linear-gradient(158deg,#1b4636 0%,#0c261f 100%);
+    box-shadow:0 10px 26px rgba(10,33,28,.32), inset 0 0 0 1px rgba(217,189,127,.18);
     display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-  .duty-spark{position:absolute;border-radius:50%;background:#f2d9a4;pointer-events:none;z-index:1;animation:sparkTw 3.2s ease-in-out infinite;}
+  .duty-spark{position:absolute;border-radius:50%;background:#e9d29e;pointer-events:none;z-index:1;animation:sparkTw 3.2s ease-in-out infinite;}
   .tot{flex:1 1 96px;min-width:88px;position:relative;z-index:2;}
-  .tot .lab{font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.72;margin-bottom:2px;}
-  .tot .num{font-family:var(--serif);font-size:27px;font-weight:700;line-height:1.1;}
+  .tot .lab{font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.78;margin-bottom:2px;}
+  .tot .num{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.1;}
   .tot .num small{font-size:12.5px;font-weight:400;opacity:.72;margin-left:2px;}
-  .tot.all{flex:0 0 auto;min-width:118px;text-align:right;padding-left:14px;border-left:1px solid rgba(216,184,120,.28);}
-  .tot.all .lab{color:#d8b878}
-  .tot.all .num{font-size:34px;color:#fff;}
+  .tot.all{flex:0 0 auto;min-width:118px;text-align:right;padding-left:14px;border-left:1px solid rgba(217,189,127,.3);}
+  .tot.all .lab{color:var(--champ)}
+  .tot.all .num{font-size:34px;color:#fdf7e4;}
 
   /* 아직 비어 있는 칸 */
   .duty-next{max-width:620px;margin:0 auto 26px;text-align:right;
-    background:linear-gradient(160deg,rgba(255,253,248,.85),rgba(249,241,227,.85));
-    border:1px solid rgba(184,137,63,.14);border-radius:16px;padding:12px 18px 13px;
-    box-shadow:0 4px 14px rgba(120,90,30,.07);}
-  .duty-next-label{font-size:11px;font-weight:700;letter-spacing:.05em;color:#bf924f;margin-bottom:5px;}
-  .duty-next-names{font-family:var(--serif);font-size:15px;font-weight:700;color:#6f6047;line-height:1.5;word-break:keep-all;}
+    background:linear-gradient(165deg,rgba(255,253,246,.9),rgba(247,242,225,.9));
+    border:1px solid rgba(168,134,47,.18);border-radius:16px;padding:12px 18px 13px;
+    box-shadow:0 4px 14px rgba(18,49,42,.06);}
+  .duty-next-label{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gold);margin-bottom:5px;}
+  .duty-next-names{font-family:var(--serif);font-size:15px;font-weight:600;color:#4c5a48;line-height:1.5;word-break:keep-all;}
 
   /* ── 안내 ── */
-  .rules{max-width:620px;margin:0 auto 30px;background:rgba(255,255,255,.30);border:1px solid #ece0c6;
+  .rules{max-width:620px;margin:0 auto 30px;background:rgba(255,255,255,.35);border:1px solid rgba(168,134,47,.16);
     border-radius:14px;padding:13px 18px;}
-  .rule{display:flex;gap:7px;margin:0 0 7px;font-size:11.5px;line-height:1.65;color:#9a8c72;}
+  .rule{display:flex;gap:7px;margin:0 0 7px;font-size:11.5px;line-height:1.65;color:#84887a;}
   .rule:last-child{margin-bottom:0;}
-  .rules b{color:#b68f55;font-weight:700;}
-  .rules .n{color:#d2c19c;font-weight:700;font-family:var(--serif);flex:0 0 auto;}
+  .rules b{color:var(--gold);font-weight:700;}
+  .rules .n{color:#c8b57e;font-weight:600;font-family:var(--serif);flex:0 0 auto;}
   .rules .t{flex:1;}
 
   /* ── 묶음(반) ── */
   .week{margin-bottom:30px;}
   .wtitle{display:flex;align-items:center;gap:11px;margin:0 2px 12px;}
-  .wtitle h2{font-family:var(--serif);font-size:19px;font-weight:700;}
+  .wtitle h2{font-family:var(--serif);font-size:19px;font-weight:600;color:#173c2e;}
   .wtitle .cnt{font-size:11.5px;color:var(--soft);font-weight:700;}
-  .wtitle .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);}
+  .wtitle .ln{flex:1;height:1px;background:linear-gradient(90deg,rgba(168,134,47,.55),transparent);}
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
   @media (max-width:860px){.grid{grid-template-columns:1fr}}
 
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px 12px;
-    box-shadow:0 3px 12px rgba(120,90,30,.06);transition:box-shadow .2s ease,border-color .2s ease;}
-  .card:focus-within{box-shadow:0 8px 20px rgba(120,90,30,.13);border-color:var(--gold);}
-  .card h3{display:flex;align-items:baseline;gap:8px;margin-bottom:9px;font-family:var(--serif);font-size:16px;font-weight:700;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px 12px;
+    box-shadow:0 3px 14px rgba(18,49,42,.06);transition:box-shadow .2s ease,border-color .2s ease;}
+  .card:focus-within{box-shadow:0 10px 24px rgba(18,49,42,.13);border-color:rgba(168,134,47,.55);}
+  .card h3{display:flex;align-items:baseline;gap:8px;margin-bottom:9px;font-family:var(--serif);font-size:16px;font-weight:600;color:#173c2e;}
   .card h3 .cnt{margin-left:auto;font-family:var(--body);font-size:11px;color:var(--soft);font-weight:400;}
-  .card h3 .cnt b{font-family:var(--serif);font-size:14px;color:var(--clay);}
+  .card h3 .cnt b{font-family:var(--serif);font-size:14px;color:var(--coral);}
   /* ★ 좁은 화면에서도 구간은 나란히 둔다 — 세로로 쌓으면 반 하나가 화면을 다 먹는다 */
   .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 
@@ -120,111 +134,114 @@
   /* ── 구간별 색 (설정에서 옴) ──
      ★ 자리가 중요하다: 아래 `.hd .n{color:var(--soft)}` 보다 **위**여야 한다.
        특정도가 같아 차례로 갈리므로, 아래로 내리면 칸 머리의 인원 숫자까지 구간색으로 물든다. */
-  .col[data-g="g1"] .hd{color:#6f8f5a}
-  .col[data-g="g1"] .dot,.rcol[data-g="g1"] .dot{background:#6f8f5a}
-  .col[data-g="g1"] textarea:focus{border-color:#6f8f5a}
-  .rcol[data-g="g1"] .rhd{color:#6f8f5a}
-  .tot[data-g="g1"] .lab{color:#bcd6a6}
-  .col[data-g="g2"] .hd{color:#c98a2e}
-  .col[data-g="g2"] .dot,.rcol[data-g="g2"] .dot{background:#c98a2e}
-  .col[data-g="g2"] textarea:focus{border-color:#c98a2e}
-  .rcol[data-g="g2"] .rhd{color:#c98a2e}
-  .tot[data-g="g2"] .lab{color:#e8c184}
-  .col[data-g="g3"] .hd{color:#a8543a}
-  .col[data-g="g3"] .dot,.rcol[data-g="g3"] .dot{background:#a8543a}
-  .col[data-g="g3"] textarea:focus{border-color:#a8543a}
-  .rcol[data-g="g3"] .rhd{color:#a8543a}
-  .tot[data-g="g3"] .lab{color:#e5a894}
+  .col[data-g="g1"] .hd{color:#2f7a58}
+  .col[data-g="g1"] .dot,.rcol[data-g="g1"] .dot{background:#2f7a58}
+  .col[data-g="g1"] textarea:focus{border-color:#2f7a58}
+  .rcol[data-g="g1"] .rhd{color:#2f7a58}
+  .tot[data-g="g1"] .lab{color:#9ecfb4}
+  .col[data-g="g2"] .hd{color:#b08830}
+  .col[data-g="g2"] .dot,.rcol[data-g="g2"] .dot{background:#b08830}
+  .col[data-g="g2"] textarea:focus{border-color:#b08830}
+  .rcol[data-g="g2"] .rhd{color:#b08830}
+  .tot[data-g="g2"] .lab{color:#e3cf96}
+  .col[data-g="g3"] .hd{color:#c65746}
+  .col[data-g="g3"] .dot,.rcol[data-g="g3"] .dot{background:#c65746}
+  .col[data-g="g3"] textarea:focus{border-color:#c65746}
+  .rcol[data-g="g3"] .rhd{color:#c65746}
+  .tot[data-g="g3"] .lab{color:#eab0a4}
 
   .col .hd .n{margin-left:auto;font-family:var(--serif);font-size:13px;color:var(--soft);}
   .col .hd .n.has{color:var(--ink);}
-  textarea{width:100%;height:100px;resize:vertical;border:1.5px solid var(--line);border-radius:11px;
+  textarea{width:100%;height:100px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;
     padding:9px 11px;font-family:var(--body);font-size:13.5px;line-height:1.7;color:var(--ink);
-    background:#fffdf8;outline:none;transition:border-color .15s;}
-  textarea::placeholder{color:#c9bb9c;}
-  .col.filled textarea{background:linear-gradient(160deg,#fffbf0,#f9f1de);}
+    background:#fffef9;outline:none;transition:border-color .15s;}
+  textarea::placeholder{color:#c3bda3;}
+  .col.filled textarea{background:linear-gradient(165deg,#fffcf1,#f8f2de);}
   /* 저장 상태 */
-  .col.saving textarea{border-color:#c9a45e;}
+  .col.saving textarea{border-color:#c8ab5e;}
   .col.saved textarea{animation:savedGlow 1.9s ease-out;}
-  .col.failed textarea{border-color:var(--clay);background:rgba(168,84,58,.05);}
+  .col.failed textarea{border-color:var(--coral);background:rgba(198,87,70,.05);}
   @keyframes savedGlow{
-    0%{box-shadow:0 0 0 2px rgba(150,195,125,0)}
-    18%{box-shadow:0 0 14px 4px rgba(150,195,125,.5),0 0 0 1.5px rgba(120,170,95,.7)}
-    100%{box-shadow:0 0 0 0 rgba(150,195,125,0)}}
+    0%{box-shadow:0 0 0 2px rgba(63,150,105,0)}
+    18%{box-shadow:0 0 14px 4px rgba(63,150,105,.45),0 0 0 1.5px rgba(47,122,88,.7)}
+    100%{box-shadow:0 0 0 0 rgba(63,150,105,0)}}
 
-  .dup{display:none;margin-top:9px;font-size:11.5px;line-height:1.6;color:var(--clay);
-    background:rgba(168,84,58,.07);border:1px solid rgba(168,84,58,.2);border-radius:10px;padding:7px 11px;}
-  .card.hasdup{border-color:rgba(168,84,58,.45);}
+  .dup{display:none;margin-top:9px;font-size:11.5px;line-height:1.6;color:var(--coral);
+    background:rgba(198,87,70,.07);border:1px solid rgba(198,87,70,.22);border-radius:10px;padding:7px 11px;}
+  .card.hasdup{border-color:rgba(198,87,70,.5);}
 
   /* ── 집계표 ── */
   .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
   table.sum{min-width:318px;width:100%;border-collapse:separate;border-spacing:0;background:var(--card);
-    border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13px;
-    box-shadow:0 3px 12px rgba(120,90,30,.06);}
-  table.sum th,table.sum td{padding:9px 10px;text-align:center;border-bottom:1px solid #ece0c6;}
-  table.sum th{background:linear-gradient(160deg,#f6ecd6,#f0e3c6);font-family:var(--serif);font-weight:700;
-    font-size:12.5px;color:#6a5b42;}
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:13px;
+    box-shadow:0 3px 14px rgba(18,49,42,.06);}
+  table.sum th,table.sum td{padding:9px 10px;text-align:center;border-bottom:1px solid #ece5cd;}
+  table.sum th{background:linear-gradient(158deg,#1b4636,#123229);font-family:var(--serif);font-weight:600;
+    font-size:12.5px;color:#e6d6a8;letter-spacing:.03em;}
   table.sum td{font-family:var(--serif);font-size:14px;}
-  table.sum td.name{text-align:left;font-family:var(--body);font-size:12.5px;color:#6a5b42;}
-  table.sum td.z{color:#d5c9ae;}
-  table.sum tr.subtot td{background:rgba(184,137,63,.07);font-weight:700;}
-  table.sum tr.grand td{background:linear-gradient(160deg,#564833,#3a3020);color:#f4ecd9;font-weight:700;border-bottom:none;}
-  table.sum tr.grand td.name{color:#d8b878;font-weight:700;}
+  table.sum td.name{text-align:left;font-family:var(--body);font-size:12.5px;color:#5c6653;}
+  table.sum td.z{color:#cfc8ac;}
+  table.sum tr.subtot td{background:rgba(168,134,47,.08);font-weight:700;}
+  table.sum tr.grand td{background:linear-gradient(158deg,#1b4636,#0a211c);color:#efe8d2;font-weight:700;border-bottom:none;}
+  table.sum tr.grand td.name{color:var(--champ);font-weight:700;}
   table.sum tr:last-child td{border-bottom:none;}
 
   /* ── 구간별 명단 (집계표 아래) ──
      ★ 숫자표가 답하지 못하는 것 하나 — 「그래서 누가 왔나」를 한눈에 보여 준다.
        칸과 같은 차례(구간이 가로로 나란히)라 눈이 헤매지 않는다. */
   .roster{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start;}
-  .rcol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px 10px;
-    box-shadow:0 3px 12px rgba(120,90,30,.06);}
+  .rcol{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 13px 10px;
+    box-shadow:0 3px 14px rgba(18,49,42,.06);}
   .rhd{display:flex;align-items:center;gap:5px;padding-bottom:7px;margin-bottom:6px;
-    border-bottom:1px solid #ece0c6;font-size:11.5px;font-weight:700;}
+    border-bottom:1px solid #ece5cd;font-size:11.5px;font-weight:700;}
   .rhd .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;}
   .rhd .n{margin-left:auto;font-family:var(--serif);font-size:13px;color:var(--soft);}
   .rhd .n.has{color:var(--ink);}
   .rlist{list-style:none;counter-reset:r;}
   .rlist li{counter-increment:r;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 5px;
-    padding:3px 1px;border-bottom:1px dashed rgba(221,205,172,.55);font-size:13px;line-height:1.5;}
+    padding:3px 1px;border-bottom:1px dashed rgba(225,217,193,.6);font-size:13px;line-height:1.5;}
   .rlist li:last-child{border-bottom:none;}
   .rlist li::before{content:counter(r);flex:0 0 auto;min-width:13px;text-align:right;
-    font-family:var(--serif);font-size:10px;color:#cbbb9a;}
+    font-family:var(--serif);font-size:10px;color:#c8b57e;}
   .rlist .nm{word-break:keep-all;}
-  .rlist .cl{margin-left:auto;font-size:10px;color:#b3a486;flex:0 0 auto;}
-  .rlist li.none{color:#c9bb9c;font-size:11.5px;border-bottom:none;justify-content:center;padding:8px 0;}
+  .rlist .cl{margin-left:auto;font-size:10px;color:#a5a68d;flex:0 0 auto;}
+  .rlist li.none{color:#c3bda3;font-size:11.5px;border-bottom:none;justify-content:center;padding:8px 0;}
   .rlist li.none::before{content:"";min-width:0;}
 
   /* ── 아래 단추 ── */
   .footer{display:flex;flex-direction:column;align-items:center;gap:11px;margin-top:26px;}
   .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
-  .sync{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.6);border:1px solid var(--line);
-    border-radius:999px;padding:8px 17px;font-family:var(--body);font-size:12.5px;color:#5a4f3d;cursor:pointer;
+  .sync{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.65);border:1px solid var(--line);
+    border-radius:999px;padding:8px 17px;font-family:var(--body);font-size:12.5px;color:#3f4c3d;cursor:pointer;
     transition:background .15s,border-color .15s;}
-  .sync:hover{background:#fffdf8;border-color:var(--gold);}
+  .sync:hover{background:#fffef9;border-color:rgba(168,134,47,.6);}
   .sync:active{transform:scale(.97);}
-  .sync.danger{color:var(--clay);border-color:rgba(168,84,58,.3);}
+  .sync.danger{color:var(--coral);border-color:rgba(198,87,70,.32);}
   .status{font-size:11px;color:var(--soft);}
   .tip{text-align:center;color:var(--soft);font-size:11.5px;line-height:1.6;}
+  .tip b{color:#6a7050;}
 
   /* ── 스크롤하면 뜨는 얇은 합계 띠 ── */
   .bar{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;justify-content:center;
     padding:8px 14px;pointer-events:none;opacity:0;transform:translateY(-100%);transition:opacity .25s,transform .25s;}
   .bar.on{opacity:1;transform:translateY(0);}
   .bar-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;
-    background:linear-gradient(160deg,#564833,#3a3020);color:#f4ecd9;border-radius:999px;
-    padding:8px 20px;box-shadow:0 8px 22px rgba(60,45,20,.3);font-size:12px;}
+    background:linear-gradient(158deg,#1b4636,#0c261f);color:#ebe4cd;border-radius:999px;
+    padding:8px 20px;box-shadow:0 8px 24px rgba(10,33,28,.38), inset 0 0 0 1px rgba(217,189,127,.22);font-size:12px;}
   .bar-in i{font-style:normal;opacity:.62;margin-right:4px;}
   .bar-in b{font-family:var(--serif);font-size:15px;}
-  .bar-in .all{color:#fff;border-left:1px solid rgba(216,184,120,.3);padding-left:14px;}
-  .bar-in .all b{color:#f7d99b;font-size:17px;}
+  .bar-in .all{color:#fdf7e4;border-left:1px solid rgba(217,189,127,.32);padding-left:14px;}
+  .bar-in .all b{color:var(--champ);font-size:17px;}
   @media (max-width:520px){.bar-in{gap:9px;padding:7px 14px;font-size:11px}}
 
   /* ══ 휴대폰 ══ 칸은 그대로 두고 치수만 줄인다 (전역 규칙 7: 갈라도 되는 것은 치수뿐) */
   @media (max-width:640px){
     body{padding:0 10px 92px;}   /* 아래 합계 띠에 가리지 않게 */
-    .sky{margin:0 -10px;padding:32px 16px 28px;border-radius:0 0 22px 22px;}
-    .sub{font-size:12.5px;margin-top:9px;}
-    .verse{margin-top:8px;}
+    .sky{margin:0 -10px;padding:36px 16px 30px;border-radius:0 0 24px 24px;}
+    .sky::after{inset:8px;border-radius:2px 2px 18px 18px;}
+    .eyebrow{margin-bottom:9px;letter-spacing:.24em;}
+    .sub{font-size:12.5px;margin-top:10px;}
+    .verse{margin-top:9px;}
 
     /* 합계 카드 — 구간을 나란히, 「전체」는 아래 한 줄로 내린다 */
     .duty{max-width:none;margin:-16px 0 10px;padding:10px;border-radius:18px;}
@@ -235,7 +252,7 @@
     .tot .num{font-size:21px;}
     .tot .num small{font-size:11px;}
     .tot.all{grid-column:1 / -1;min-width:0;text-align:left;padding:9px 0 0;margin-top:1px;
-      border-left:none;border-top:1px solid rgba(216,184,120,.28);
+      border-left:none;border-top:1px solid rgba(217,189,127,.3);
       display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
     .tot.all .lab{margin:0;}
     .tot.all .num{font-size:25px;}
@@ -250,14 +267,14 @@
     .wtitle{gap:9px;margin-bottom:9px;}
     .wtitle h2{font-size:17px;}
     .grid{gap:9px;}
-    .card{padding:11px 11px 10px;border-radius:14px;}
+    .card{padding:11px 11px 10px;border-radius:15px;}
     .card h3{font-size:15px;margin-bottom:7px;}
     .card h3 .cnt{font-size:10.5px;}
     .cols{gap:6px;}
     .col .hd{gap:3px;margin-bottom:4px;font-size:10px;letter-spacing:-.02em;}
     .col .dot{width:6px;height:6px;}
     .col .hd .n{font-size:12px;}
-    textarea{height:76px;padding:7px 8px;font-size:13px;line-height:1.55;border-radius:9px;}
+    textarea{height:76px;padding:7px 8px;font-size:13px;line-height:1.55;border-radius:10px;}
     .dup{font-size:11px;padding:6px 9px;margin-top:7px;}
 
     table.sum th,table.sum td{padding:7px 4px;}
@@ -267,7 +284,7 @@
 
     /* 명단도 구간을 나란히 둔다 — 세로로 쌓으면 「한눈에」가 사라진다 */
     .roster{gap:7px;}
-    .rcol{padding:9px 8px 8px;border-radius:12px;}
+    .rcol{padding:9px 8px 8px;border-radius:13px;}
     .rhd{font-size:10px;gap:3px;letter-spacing:-.02em;padding-bottom:5px;margin-bottom:4px;}
     .rhd .dot{width:6px;height:6px;}
     .rhd .n{font-size:12px;}
@@ -281,7 +298,7 @@
     /* ★ 떠 있는 합계 띠는 아래로 — 위에 두면 지금 보는 반 이름을 가린다 */
     .bar{top:auto;bottom:0;padding:0 10px 10px;transform:translateY(140%);}
     .bar.on{transform:translateY(0);}
-    .bar-in{box-shadow:0 -6px 20px rgba(60,45,20,.28);}
+    .bar-in{box-shadow:0 -6px 22px rgba(10,33,28,.34), inset 0 0 0 1px rgba(217,189,127,.22);}
   }
   /* 아주 좁은 화면(360px 이하)에서도 칸이 살아 있게 */
   @media (max-width:380px){
@@ -292,18 +309,21 @@
   }
 
   @keyframes drift{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-6px) rotate(-9deg)}}
-  @keyframes twinkle{0%,100%{opacity:.9}50%{opacity:.25}}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,130,31,.45)}70%{box-shadow:0 0 0 7px rgba(201,130,31,0)}100%{box-shadow:0 0 0 0 rgba(201,130,31,0)}}
-  @keyframes sparkTw{0%,100%{opacity:.04;transform:scale(.7)}50%{opacity:.5;transform:scale(1)}}
+  @keyframes twinkle{0%,100%{opacity:.9}50%{opacity:.22}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(168,134,47,.45)}70%{box-shadow:0 0 0 7px rgba(168,134,47,0)}100%{box-shadow:0 0 0 0 rgba(168,134,47,0)}}
+  @keyframes sparkTw{0%,100%{opacity:.04;transform:scale(.7)}50%{opacity:.55;transform:scale(1)}}
 
   @media print{
     body{background:#fff;padding:0;}
     .sky{border-radius:0;background:#fff !important;padding:0 0 12px;}
-    .sky-stars,.sky-disc,.sky-melon,.sky-scrim{display:none;}
+    .sky::after,.sky-stars,.sky-disc,.sky-melon,.sky-scrim{display:none;}
     .sky-in{padding-right:0;}
-    .eyebrow{color:#8a7a5c;text-shadow:none;}
-    .title{color:#322b21;text-shadow:none;}
-    .sub,.verse{color:#7c6e58;text-shadow:none;}
+    .eyebrow{color:#8a7a4c;}
+    .eyebrow::before,.eyebrow::after{background:#cbbd93;}
+    .title{background:none;-webkit-background-clip:initial;background-clip:initial;
+      color:#123229;-webkit-text-fill-color:#123229;}
+    .sub,.verse{color:#5c6653;text-shadow:none;}
+    .sub b{color:#123229;}
     .duty,.duty-next{box-shadow:none;margin-top:8px;}
     .duty-pill{box-shadow:none;}
     .bar,.btns,.tip,.status,.rules{display:none;}
@@ -437,20 +457,20 @@
     {
       "key": "g1",
       "label": "1~12일",
-      "color": "#6f8f5a",
-      "lab": "#bcd6a6"
+      "color": "#2f7a58",
+      "lab": "#9ecfb4"
     },
     {
       "key": "g2",
       "label": "13~23일",
-      "color": "#c98a2e",
-      "lab": "#e8c184"
+      "color": "#b08830",
+      "lab": "#e3cf96"
     },
     {
       "key": "g3",
       "label": "24일",
-      "color": "#a8543a",
-      "lab": "#e5a894"
+      "color": "#c65746",
+      "lab": "#eab0a4"
     }
   ],
   "sections": [
